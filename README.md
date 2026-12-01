@@ -20,7 +20,6 @@ Then open http://localhost:8000.
 | `assets/`, `previews/` | Demo card screenshots and the link preview image |
 | `favicon.svg`, `icon.svg`, `og.png` | Tab icons and the older link preview |
 | `games/index.html` | The games page. The game folders and covers next to it exist only in the built site |
-| `Mario_Becerra_CV.pdf` | CV linked from the hero and the contact block |
 | `pipeline/engagement/` | SDR onboarding: the mini-OS shell and six SCORM modules |
 | `pipeline/mini-cases/` | Three SCORM mini-cases with their own index page |
 | `pipeline/fintech-fraud-triage/`, `vishing-call/`, `incident-response/`, `typing/` | Standalone scenario demos |

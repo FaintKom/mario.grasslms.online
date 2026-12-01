@@ -38,7 +38,7 @@ A designer who also builds: playable scenario simulations, SCORM modules, a mini
 ## Evidence on Hand
 
 - Shipped programs: Yandex Practicum, TripleTen (Nebius Group), BEAM Institute, Algonova (current consulting).
-- Playable demos in `pipeline/`, CV at `Mario_Becerra_CV.pdf`, design logs in `pipeline/engagement/module-*/design-log.md`.
+- Playable demos in `pipeline/`, design logs in `pipeline/engagement/module-*/design-log.md`.
 - Metrics on the home page (9+ years, 50+ courses, 60% content time saved) are the owner's claims; do not add new numbers, testimonials or client logos.
 
 ## Product Principles
