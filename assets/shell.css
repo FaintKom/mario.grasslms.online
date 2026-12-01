@@ -84,6 +84,15 @@ section{padding:clamp(48px,7vw,96px) var(--gutter)}
 .room p{font-size:15px;line-height:1.45;color:var(--ink-700)}
 .wing .more{margin-top:20px;font-weight:700}
 
+.arcade{border-top:var(--line)}
+.games{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px}
+.game{display:flex;flex-direction:column;height:100%;background:var(--paper);border:2px solid var(--ink-900);border-radius:6px;overflow:hidden;text-decoration:none;transition:transform .25s var(--ease)}
+.game:hover{transform:translateY(-3px)}
+.game img{flex:none;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;background:var(--ink-900);border-bottom:2px solid var(--ink-900)}
+.game h3{font-size:18px;line-height:1.15;padding:12px 16px 14px}
+@media (max-width:1100px){.games{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:520px){.games{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.game h3{font-size:16px;padding:10px 12px 12px}}
+
 .lms{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:center}
 .lms h2{font-size:clamp(30px,3.2vw,46px);margin-bottom:18px}
 .lms p{font-size:18px;max-width:52ch;margin-bottom:22px}
@@ -94,8 +103,6 @@ section{padding:clamp(48px,7vw,96px) var(--gutter)}
 .collection{border-top:var(--line)}
 .client{display:grid;grid-template-columns:minmax(180px,.3fr) minmax(0,1fr);gap:32px;padding:28px 0;border-top:2px solid var(--ink-900)}
 .client h3{font-size:26px}
-.client .who{font-size:15px;color:var(--ink-500);margin-top:8px;max-width:24ch}
-@media (max-width:760px){.client .who{max-width:none}}
 .records{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px 36px}
 .record h4{font-size:20px;font-stretch:105%;line-height:1.15;margin-bottom:8px}
 .record p{font-size:16px;line-height:1.55}

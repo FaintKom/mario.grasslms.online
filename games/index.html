@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Games · Mario Rafael Becerra Dueñas</title>
+<link rel="canonical" href="https://mario.grasslms.online/games/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mario.grasslms.online/games/">
+<meta property="og:title" content="Games · Mario Rafael Becerra Dueñas">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../assets/shell.css">
+<style>
+  /* No floor plan on this landing. The game folders and covers next to this page are added by .github/workflows/pages.yml. */
+  body{padding-bottom:0}
+  .entrance{padding-bottom:clamp(40px,6vw,80px)}
+  h1{font-size:clamp(32px,3.4vw,50px);margin-bottom:clamp(24px,3vw,40px)}
+  .games{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px}
+  .game{display:flex;flex-direction:column;height:100%;background:var(--paper);border:2px solid var(--ink-900);border-radius:6px;overflow:hidden;text-decoration:none;transition:transform .25s var(--ease)}
+  .game:hover{transform:translateY(-3px)}
+  .game img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;background:var(--ink-900);border-bottom:2px solid var(--ink-900)}
+  .game h2{font-size:18px;line-height:1.15;padding:12px 16px 14px}
+  footer a{color:inherit}
+  @media (max-width:520px){.games{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.game h2{font-size:16px;padding:10px 12px 12px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../">Mario Rafael Becerra Dueñas</a>
+  <nav class="links" aria-label="Contact"><a href="https://www.linkedin.com/in/mario-rafael-id-lxd/" target="_blank" rel="noopener">LinkedIn</a></nav>
+</header>
+
+<main class="entrance">
+  <h1>Games</h1>
+  <ul class="games">
+    <li><a class="game" href="novel/"><img src="novel/assets/bg/title.webp" alt="" width="540" height="960"><h2>The Squire’s Daughter</h2></a></li>
+    <li><a class="game" href="crown/"><img src="covers/crown.webp" alt="" width="540" height="960" style="object-position:center 55%"><h2>The Black Crown</h2></a></li>
+    <li><a class="game" href="survivor/"><img src="covers/survivor.webp" alt="" width="540" height="960"><h2>Hold the Line</h2></a></li>
+    <li><a class="game" href="leafpile/"><img src="covers/leafpile.webp" alt="" width="540" height="960" style="object-position:center 40%"><h2>Lost in Leaves</h2></a></li>
+    <li><a class="game" href="colorbus/"><img src="covers/colorbus.webp" alt="" width="540" height="960" style="object-position:center 45%"><h2>Picnic’s Over!</h2></a></li>
+    <li><a class="game" href="holetown/"><img src="covers/holetown.webp" alt="" width="540" height="960" style="object-position:center 40%" loading="lazy"><h2>Underbite</h2></a></li>
+    <li><a class="game" href="mergewall/"><img src="covers/mergewall.webp" alt="" width="540" height="960" style="object-position:center 30%" loading="lazy"><h2>Mossgate</h2></a></li>
+    <li><a class="game" href="floorit/"><img src="covers/floorit.webp" alt="" width="540" height="960" style="object-position:center 30%" loading="lazy"><h2>Floor It!</h2></a></li>
+    <li><a class="game" href="icebreaker/"><img src="covers/icebreaker.webp" alt="" width="540" height="960" style="object-position:center 30%" loading="lazy"><h2>Icebreaker</h2></a></li>
+    <li><a class="game" href="inkroll/"><img src="covers/inkroll.webp" alt="" width="540" height="675" loading="lazy"><h2>Inkroll</h2></a></li>
+  </ul>
+</main>
+
+<footer><span>© 2026 Mario Rafael Becerra Dueñas</span><a href="../">Back to the portfolio</a></footer>
+</body>
+</html>

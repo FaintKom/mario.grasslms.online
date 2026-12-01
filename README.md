@@ -1,6 +1,8 @@
 # mario.grasslms.online
 
-Static portfolio site, live at <https://mario.grasslms.online>. GitHub Pages serves this repository as is (custom domain in `CNAME`), so a change goes live a minute or two after it lands on `main`. There is no Actions workflow.
+Static portfolio site, live at <https://mario.grasslms.online>. The workflow `.github/workflows/pages.yml` builds the site and deploys it to GitHub Pages, so a change goes live a few minutes after it lands on `main`. The build copies this repository as it is and adds the games under `games/`, which it takes from the private repos `FaintKom/2d-project` and `FaintKom/cardgame` with the read-only token in the secret `GAMES_READ_TOKEN`. The workflow also runs every six hours, so a new version of a game reaches the site without a commit here.
+
+To preview the built site locally, clone both game repos, run `npm ci` and `npm run build -- --base=./` in `cardgame`, and then run `sh .github/build-site.sh . <2d-project> <cardgame> <output dir>`.
 
 ## Local preview
 
@@ -17,6 +19,7 @@ Then open http://localhost:8000.
 | `index.html` | Home page: cases, demos, GrassLMS exercise carousel, tools, contact. Styles and scripts are inline |
 | `assets/`, `previews/` | Demo card screenshots and the link preview image |
 | `favicon.svg`, `icon.svg`, `og.png` | Tab icons and the older link preview |
+| `games/index.html` | The games page. The game folders and covers next to it exist only in the built site |
 | `Mario_Becerra_CV.pdf` | CV linked from the hero and the contact block |
 | `pipeline/engagement/` | SDR onboarding: the mini-OS shell and six SCORM modules |
 | `pipeline/mini-cases/` | Three SCORM mini-cases with their own index page |

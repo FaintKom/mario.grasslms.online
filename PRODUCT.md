@@ -20,7 +20,7 @@ A designer who also builds: playable scenario simulations, SCORM modules, a mini
 
 ## Operating Context
 
-- Live at https://mario.grasslms.online, served by GitHub Pages straight from `main` (no build step, no CI).
+- Live at https://mario.grasslms.online, deployed to GitHub Pages by `.github/workflows/pages.yml`, which adds the games under `games/` from the private game repos.
 - Visitors land on `index.html` and open demos under `pipeline/`. Simulations are desktop-first (`pipeline/_shared/desktop-only.js`).
 - Mini-cases are JSX compiled by `pipeline/mini-cases/build.sh`; everything else is hand-written static HTML/CSS/JS.
 
