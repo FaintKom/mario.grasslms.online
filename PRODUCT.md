@@ -22,11 +22,11 @@ A designer who also builds: playable scenario simulations, SCORM modules, a mini
 
 - Live at https://mario.grasslms.online, deployed to GitHub Pages by `.github/workflows/pages.yml`, which adds the games under `games/` from the private game repos.
 - Visitors land on `index.html` and open demos under `pipeline/`. Simulations are desktop-first (`pipeline/_shared/desktop-only.js`).
-- Mini-cases are JSX compiled by `pipeline/mini-cases/build.sh`; everything else is hand-written static HTML/CSS/JS.
+- Mini-cases are JSX compiled by `pipeline/mini-cases/build.sh`; `pipeline/line/` is a Vite build of the private `tov-trainer` repo made by `pipeline/line/build.sh`; everything else is hand-written static HTML/CSS/JS.
 
 ## Capabilities and Constraints
 
-- Sections: cases (shipped programs), demos D1-D9, GrassLMS exercise carousel, tools, contact.
+- Sections: cases (shipped programs), demos D1-D11, GrassLMS exercise carousel, tools, contact.
 - Kids activities (`pipeline/kids-interactives/`, 24 items) come from real production courses used by children; age ranges differ per activity and the catalogue should make each one visible.
 - Site copy is English.
 

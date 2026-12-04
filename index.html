@@ -33,7 +33,7 @@
 </header>
 
 <main id="top">
-<div class="entrance" data-room="risk">
+<div class="entrance" data-room="line">
   <div class="wall">
     <h1>I design courses and build the simulations inside them</h1>
     <div>
@@ -43,16 +43,16 @@
   </div>
 
   <article class="featured" aria-labelledby="ex1">
-    <div class="plinth plinth--lagoon">
+    <div class="plinth plinth--ink">
       <div class="screen screen--live">
-        <img src="previews/d3-fraud-queue.webp" alt="RiskDesk review queue with flagged payments and a risk score" width="960" height="600">
+        <img src="previews/d11-line.webp" alt="The Map tab of Line, where the stations of the first line run down the screen like stops on a metro line" width="960" height="600">
       </div>
     </div>
     <div class="placard">
-      <h2 id="ex1">A payments risk desk where the model’s score is sometimes wrong</h2>
-      <div class="actions"><a class="btn btn--ink" href="pipeline/fintech-fraud-triage/">Open the review queue <svg class="ico"><use href="#i-arrow"/></svg></a></div>
-      <p>You work through a shift of flagged card payments and decide for each one whether to approve it, decline it or send the customer to an extra check, while a running total shows what every decision has cost the business.</p>
-      <p>New risk analysts tend to trust the model’s score more than the signals under it. In two of the eight kinds of case the score points the wrong way, and the feedback on those cases names the signals that would have caught it.</p>
+      <h2 id="ex1">An AI app where support operators practise new tone of voice guidelines</h2>
+      <div class="actions"><a class="btn btn--ink" href="pipeline/line/">Open the demo <svg class="ico"><use href="#i-arrow"/></svg></a><a href="pipeline/line/with-ai.html">See the AI’s answers</a></div>
+      <p>Line is an app for training support operators, and they open it in their chat app on the phone. Inside they take an interactive course on the new guidelines, with one rule and its practice on each page.</p>
+      <p>After the course they move on to a simulator, where an AI plays the customer and then reviews their replies. I left the AI out of this demo, so you compare each reply you write with one that follows the guidelines.</p>
     </div>
   </article>
 </div>
@@ -63,70 +63,80 @@
     <p>I designed and built each of these myself.</p>
   </div>
 
-  <article class="exhibit" data-room="sales" id="ex-02" aria-labelledby="ex2">
+  <article class="exhibit" data-room="risk" id="ex-02" aria-labelledby="ex2">
+    <div class="plinth plinth--lagoon"><div class="screen"><img src="previews/d3-fraud-queue.webp" alt="RiskDesk review queue with flagged payments and a risk score" loading="lazy" width="960" height="600"></div></div>
+    <div class="placard">
+      <h2 id="ex2">A payments risk desk where the model’s score is sometimes wrong</h2>
+      <p>You work through a shift of flagged card payments and decide for each one whether to approve it, decline it or send the customer to an extra check, while a running total shows what every decision has cost the business.</p>
+      <p>New risk analysts tend to trust the model’s score more than the signals under it. In two of the eight kinds of case the score points the wrong way, and the feedback on those cases names the signals that would have caught it.</p>
+      <div class="actions"><a class="btn btn--ink" href="pipeline/fintech-fraud-triage/">Open the review queue <svg class="ico"><use href="#i-arrow"/></svg></a></div>
+    </div>
+  </article>
+
+  <article class="exhibit flip" data-room="sales" id="ex-03" aria-labelledby="ex3">
     <div class="plinth plinth--green"><div class="screen"><img src="previews/d1-os-simulator.webp" alt="A sales rep’s desktop with Outreach, a calendar and a phone dialler open during a call" loading="lazy" width="960" height="600"></div></div>
     <div class="placard">
-      <h2 id="ex2">A sales rep’s desktop with six onboarding modules inside it</h2>
+      <h2 id="ex3">A sales rep’s desktop with six onboarding modules inside it</h2>
       <p>The desktop has the seven apps a sales development rep works in, among them Outreach, Gong, Salesforce and a phone dialler. Each of the six SCORM modules sets a task that has to be done in those apps.</p>
       <p>The modules record what the learner does, for example how long they stay quiet after asking a diagnostic question, and the manager’s message at the end of each module is put together from those actions.</p>
       <div class="actions"><a class="btn btn--ink" href="pipeline/engagement/module-06-regulatory-deflection/">Start with module 6 <svg class="ico"><use href="#i-arrow"/></svg></a><a href="pipeline/engagement/">See all six modules</a></div>
     </div>
   </article>
 
-  <article class="exhibit flip" data-room="cases" id="ex-03" aria-labelledby="ex3">
+  <article class="exhibit" data-room="cases" id="ex-04" aria-labelledby="ex4">
     <div class="plinth plinth--clay"><div class="screen"><img src="pipeline/mini-cases/shots/case-a.jpg" alt="Outlook inbox from the first case with the coach panel open" loading="lazy" width="1600" height="1000"></div></div>
     <div class="placard">
-      <h2 id="ex3">Three short SCORM cases, each built around one decision</h2>
+      <h2 id="ex4">Three short SCORM cases, each built around one decision</h2>
       <p>In the first case you sort a new employee’s inbox, in the second you take the third call from a customer who was charged twice, and in the third you route purchase orders in a procurement system that the company has just switched to.</p>
       <p>Each case started from a problem a slide course would not fix. New hires reported so much harmless mail that real threats got lost, scripted agents kept transferring an angry caller, and go-live training taught screens that changed with the next release instead of the rules behind them.</p>
       <div class="actions"><a class="btn btn--ink" href="pipeline/mini-cases/">Open the three cases <svg class="ico"><use href="#i-arrow"/></svg></a></div>
     </div>
   </article>
 
-  <article class="exhibit" data-room="call" id="ex-04" aria-labelledby="ex4">
+  <article class="exhibit flip" data-room="call" id="ex-05" aria-labelledby="ex5">
     <div class="plinth plinth--ink"><div class="screen"><img src="previews/d4-vishing-call.webp" alt="Incoming call screen from someone posing as IT Security" loading="lazy" width="960" height="600"></div></div>
     <div class="placard">
-      <h2 id="ex4">A phone call from someone who says he works in IT security</h2>
+      <h2 id="ex5">A phone call from someone who says he works in IT security</h2>
       <p>The caller is voiced and asks for your MFA code, and since he changes how hard he pushes depending on your answers, the call can end in one of four ways, each with a grade and a list of the objectives you met or missed.</p>
       <p>Knowing the rule helps little when someone is pushing you for the code, so the practice happens under that pressure. On one path you slip and then report it straight away, and the ending shows that the quick report let security end his session before he reached the payment tools.</p>
       <div class="actions"><a class="btn btn--ink" href="pipeline/vishing-call/">Answer the call <svg class="ico"><use href="#i-arrow"/></svg></a></div>
     </div>
   </article>
 
-  <article class="exhibit flip" data-room="night" id="ex-05" aria-labelledby="ex5">
+  <article class="exhibit" data-room="night" id="ex-06" aria-labelledby="ex6">
     <div class="plinth plinth--deep"><div class="screen"><img src="previews/d5-incident-night.webp" alt="Night-shift incident console with three live meters" loading="lazy" width="960" height="600"></div></div>
     <div class="placard">
-      <h2 id="ex5">An incident at two in the morning, when you are the only analyst on call</h2>
+      <h2 id="ex6">An incident at two in the morning, when you are the only analyst on call</h2>
       <p>A card-testing attack is running, and while you decide what to block, what to chase and when to wake your lead, three meters show the fraud losses, the harm to genuine customers and how much your managers still trust you.</p>
       <p>I wanted the learner to feel that blocking everything in a panic costs as much as doing nothing, so the meters pull in opposite directions, and the attacker switches IP addresses if you go after them instead of the card range he is testing.</p>
       <div class="actions"><a class="btn btn--ink" href="pipeline/incident-response/">Start the night shift <svg class="ico"><use href="#i-arrow"/></svg></a></div>
     </div>
   </article>
 
-  <article class="exhibit" data-room="compliance" id="ex-06" aria-labelledby="ex6">
+  <article class="exhibit flip" data-room="compliance" id="ex-07" aria-labelledby="ex7">
     <div class="plinth plinth--leaf"><div class="screen"><img src="previews/d6-compliance.webp" alt="Unit 1 of the security awareness course with a film, checks and an inbox" loading="lazy" width="960" height="600"></div></div>
     <div class="placard">
-      <h2 id="ex6">A security awareness course split into six short units</h2>
+      <h2 id="ex7">A security awareness course split into six short units</h2>
       <p>The first unit can be played in full. It opens with three messages you judge before any teaching, then a two-minute film and an inbox where you flag every tell. After a short read come six questions, four on the tells themselves and two on messages you have not seen before.</p>
       <p>I split the course into six units of a few minutes each. The design map opens separately and shows how every unit brings back what the earlier ones taught.</p>
       <div class="actions"><a class="btn btn--ink" href="pipeline/artefacts/compliance-microlearning/unit-1.html">Play the first unit <svg class="ico"><use href="#i-arrow"/></svg></a><a href="pipeline/artefacts/compliance-microlearning/index.html">Open the design map</a></div>
     </div>
   </article>
 
-  <article class="exhibit flip" data-room="chat" id="ex-07" aria-labelledby="ex7">
+  <article class="exhibit" data-room="chat" id="ex-08" aria-labelledby="ex8">
     <div class="plinth plinth--sun"><div class="screen"><img src="previews/typing.webp" alt="A work messenger channel with a client’s short message" loading="lazy" width="960" height="600"></div></div>
     <div class="placard">
-      <h2 id="ex7">A short message from a client in a shared work channel</h2>
+      <h2 id="ex8">A short message from a client in a shared work channel</h2>
       <p>On a Monday morning the client posts four words in the channel, and over four decisions you choose what you think they meant and how to answer, while a colleague comments on your reasoning in a private message.</p>
       <p>There is no score, because a number would be the only thing you remembered. At the end the scenario puts what was on the screen next to the conclusions you drew from it, step by step up the ladder of inference.</p>
       <div class="actions"><a class="btn btn--ink" href="pipeline/typing/">Open the channel <svg class="ico"><use href="#i-arrow"/></svg></a></div>
     </div>
   </article>
 
-  <article class="exhibit" data-room="aicourse" id="ex-08" aria-labelledby="ex8">
+  <article class="exhibit flip" data-room="aicourse" id="ex-09" aria-labelledby="ex9">
     <div class="plinth plinth--lagoon"><div class="screen"><img src="previews/d10-ai-course.webp" alt="Course step with a refund practice exercise, its LMS log and the spec it was built from" loading="lazy" width="960" height="600"></div></div>
     <div class="placard">
-      <h2 id="ex8">A course that teaches instructional designers to work with an AI model</h2>
+      <h2 id="ex9">A course that teaches instructional designers to work with an AI model</h2>
       <p>The course follows one job from a team lead’s request to a tested SCORM package. In three units you write the brief for a lesson plan, check a slide outline against that plan and test an exercise the model built. The model is scripted, and it returns a worse draft whenever your brief leaves something out.</p>
       <p>I kept one invented case through all three units so that the brief, the check and the fix request can be seen as the same moves on three kinds of draft. The design log opens separately and gives the reason for each step.</p>
       <div class="actions"><a class="btn btn--ink" href="pipeline/ai-for-designers/">Start the course <svg class="ico"><use href="#i-arrow"/></svg></a><a href="pipeline/ai-for-designers/design-log.html">Read the design log</a></div>
@@ -1216,14 +1226,15 @@
 <nav class="plan" aria-label="Where you are on the page">
   <ol>
     <li class="here" aria-hidden="true"></li>
-    <li style="--c:var(--lagoon-600)"><a href="#top" data-to="risk">Risk desk</a></li>
-    <li style="--c:var(--green-700)"><a href="#ex-02" data-to="sales">Sales desktop</a></li>
-    <li style="--c:var(--clay-600)"><a href="#ex-03" data-to="cases">Three cases</a></li>
-    <li style="--c:var(--ink-900)"><a href="#ex-04" data-to="call">The call</a></li>
-    <li style="--c:var(--lagoon-800)"><a href="#ex-05" data-to="night">Night shift</a></li>
-    <li style="--c:var(--green-500)"><a href="#ex-06" data-to="compliance">Security course</a></li>
-    <li style="--c:var(--sun-400)"><a href="#ex-07" data-to="chat">Client chat</a></li>
-    <li style="--c:var(--lagoon-600)"><a href="#ex-08" data-to="aicourse">AI course</a></li>
+    <li style="--c:var(--ink-900)"><a href="#top" data-to="line">Tone of voice</a></li>
+    <li style="--c:var(--lagoon-600)"><a href="#ex-02" data-to="risk">Risk desk</a></li>
+    <li style="--c:var(--green-700)"><a href="#ex-03" data-to="sales">Sales desktop</a></li>
+    <li style="--c:var(--clay-600)"><a href="#ex-04" data-to="cases">Three cases</a></li>
+    <li style="--c:var(--ink-900)"><a href="#ex-05" data-to="call">The call</a></li>
+    <li style="--c:var(--lagoon-800)"><a href="#ex-06" data-to="night">Night shift</a></li>
+    <li style="--c:var(--green-500)"><a href="#ex-07" data-to="compliance">Security course</a></li>
+    <li style="--c:var(--sun-400)"><a href="#ex-08" data-to="chat">Client chat</a></li>
+    <li style="--c:var(--lagoon-600)"><a href="#ex-09" data-to="aicourse">AI course</a></li>
     <li><a href="#collection" data-to="programs">Client programs</a></li>
     <li><a href="#workshop" data-to="tools">Tools</a></li>
     <li><a href="#lms" data-to="lms">GrassLMS</a></li>
@@ -1252,7 +1263,7 @@
     es.forEach(function (e) { if (e.isIntersecting) mark(e.target.dataset.room); });
   }, { rootMargin: "-45% 0px -50% 0px" });
   document.querySelectorAll("[data-room]").forEach(function (el) { io.observe(el); });
-  mark("risk");
+  mark("line");
 })();
 </script>
 </body>

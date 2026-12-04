@@ -25,6 +25,7 @@ Then open http://localhost:8000.
 | `pipeline/fintech-fraud-triage/`, `vishing-call/`, `incident-response/`, `typing/` | Standalone scenario demos |
 | `pipeline/artefacts/compliance-microlearning/` | Compliance micro-course design map and playable Unit 1 |
 | `pipeline/kids-interactives/` | Catalogue of twenty-four activities for children |
+| `pipeline/line/` | Line, an app for training support operators, as a demo that runs without its server and its AI, with a page of screenshots from the working version |
 | `pipeline/_shared/` | Desktop-only notice for the simulations and the vendored React 18 production build |
 
 ## Mini-cases build
@@ -36,6 +37,16 @@ sh pipeline/mini-cases/build.sh
 ```
 
 Commit the `.jsx` source and the rebuilt `.js` together.
+
+## Line demo build
+
+The demo in `pipeline/line/` is built from the private `tov-trainer` repo, whose demo mode answers every request in the browser from the seed files and leaves the AI out. The Onest font and everything else the page loads are in `pipeline/line/assets/`. To rebuild it after the app changes, run `npm ci` in a checkout of `tov-trainer` and then:
+
+```sh
+sh pipeline/line/build.sh <path to the tov-trainer checkout>
+```
+
+The script runs `npx vite build --mode demo --base=./` there and replaces `index.html` and `assets/`. It does not touch `with-ai.html` and `shots/`, which hold three screenshots of the working version with the AI's answers.
 
 ## Notes
 

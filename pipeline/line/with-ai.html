@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The AI’s answers in Line · Mario Rafael Becerra Dueñas</title>
+<meta name="description" content="Three screens from the working version of Line, where an AI plays the customer and reviews the operator’s replies.">
+<link rel="canonical" href="https://mario.grasslms.online/pipeline/line/with-ai.html">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../../assets/shell.css">
+<style>
+  /* This page has no floor plan at the bottom, so the space shell.css keeps for it goes. */
+  body{padding-bottom:0}
+  .entrance{padding-bottom:clamp(40px,6vw,80px)}
+  .wall{margin-bottom:clamp(28px,4vw,48px)}
+  .wall p+p{color:var(--ink-900);font-size:18px}
+  .phones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;align-items:start;margin-bottom:36px}
+  .phones figure{margin:0}
+  .phones img{width:100%;height:auto;border:var(--line);border-radius:6px;box-shadow:0 18px 40px -26px rgba(13,21,13,.45)}
+  .phones figcaption{font-size:16px;line-height:1.55;margin-top:14px}
+  .entrance>.actions{display:flex}
+  footer a{color:inherit}
+  @media (max-width:900px){.phones{grid-template-columns:1fr;max-width:420px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header class="top">
+  <a class="brand" href="../../">Mario Rafael Becerra Dueñas</a>
+  <nav class="links" aria-label="Contact"><a href="https://www.linkedin.com/in/mario-rafael-id-lxd/" target="_blank" rel="noopener">LinkedIn</a></nav>
+</header>
+
+<main id="top">
+<div class="entrance">
+  <div class="wall">
+    <h1>The AI’s answers in the working version of Line</h1>
+    <div>
+      <p>In the working version of Line an AI plays the customer and reviews the operator’s replies, and I left it out of the demo on this site. These three screens come from the working version and show the AI’s real answers.</p>
+      <p>I invented the customers and their cases for the course.</p>
+    </div>
+  </div>
+
+  <div class="phones">
+    <figure>
+      <img src="shots/with-ai-case.webp" alt="A course page in Line with the AI’s review of a reply: the mistake to fix first with the quoted words, the reply structure with two parts missing and a reply that follows the guide" width="780" height="2790">
+      <figcaption>After you reply to a customer on a course page, the AI quotes the words that broke a rule, suggests how to rewrite them and shows which of the five parts of a reply are missing.</figcaption>
+    </figure>
+    <figure>
+      <img src="shots/with-ai-conversation.webp" alt="A chat in Line between an upset customer, played by the AI, and an operator about a grocery order that came without two items" loading="lazy" width="780" height="1688">
+      <figcaption>Here the AI plays an upset customer whose grocery order came without two items, and it ends the conversation once the operator offers to bring them the same evening.</figcaption>
+    </figure>
+    <figure>
+      <img src="shots/with-ai-review.webp" alt="The AI’s review of that conversation with a summary, the reply structure with the close missing and a reply that follows the guide" loading="lazy" width="780" height="1688">
+      <figcaption>The review of that conversation says how the customer took the replies and which part of the reply structure is missing, and it gives a reply that follows the guide for comparison.</figcaption>
+    </figure>
+  </div>
+
+  <div class="actions"><a class="btn btn--ink" href="./">Open the demo <svg class="ico"><use href="#i-arrow"/></svg></a></div>
+</div>
+</main>
+<footer><span>© 2026 Mario Rafael Becerra Dueñas</span><a href="../../">Back to the portfolio</a></footer>
+</body>
+</html>
