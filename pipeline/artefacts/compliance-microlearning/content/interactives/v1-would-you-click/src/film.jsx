@@ -323,7 +323,7 @@ function Video1Neon({loop}){
     {/* S1 · HOOK — cards smear in from the right, settle with spring, idle float */}
     <Sprite start={B(0)} end={B(1)}>
       <Cam>
-      <SlideX x={360} y={78} delay={0.4}><Idle phase={0}><NMail from="news@corp.com" subj="Weekly digest — issue #214"/></Idle></SlideX>
+      <SlideX x={360} y={78} delay={0.4}><Idle phase={0}><NMail from="news@corp.com" subj="Weekly digest, issue #214"/></Idle></SlideX>
       <SlideX x={360} y={276} delay={0.85}><Idle phase={2}><NMail from="it-support@secur1ty-corp.com" subj="Your password expires in 2 hours" badge={<Badge k="clock" text="2H"/>}/></Idle></SlideX>
       <SlideX x={360} y={474} delay={1.3}><Idle phase={4}><NMail from="billing@corp.com" subj="Invoice INV-0847 attached" badge={<Badge text=".ZIP"/>}/></Idle></SlideX>
       <F x={960} y={330} w={240} delay={5.0} style={{textAlign:'left'}}><Idle phase={1}><span style={{fontFamily:MONO,fontSize:16,letterSpacing:'.16em',textTransform:'uppercase',color:C.lime,textShadow:`0 0 10px ${C.lime}66`}}>← pick one</span></Idle></F>
@@ -333,7 +333,7 @@ function Video1Neon({loop}){
     <Sprite start={B(1)} end={B(2)}>
       <Cam from={1.01} to={1.05}>
       <Meteors delay={2.1}/>
-      <F x={300} y={70} w={300} dur={0.7} rise={0} delay={0} style={{opacity:0.2,filter:'saturate(0) blur(0.5px)'}}><NMail w={440} tone={C.grey} from="news@corp.com" subj="Weekly digest — issue #214"/></F>
+      <F x={300} y={70} w={300} dur={0.7} rise={0} delay={0} style={{opacity:0.2,filter:'saturate(0) blur(0.5px)'}}><NMail w={440} tone={C.grey} from="news@corp.com" subj="Weekly digest, issue #214"/></F>
       <F x={300} y={540} w={300} dur={0.7} rise={0} delay={0} style={{opacity:0.2,filter:'saturate(0) blur(0.5px)'}}><NMail w={440} tone={C.grey} from="billing@corp.com" subj="Invoice INV-0847 attached" badge={<Badge text=".ZIP" c={C.grey}/>}/></F>
       {/* Card sits left-of-centre so the click/ignore stream fits fully inside
           the frame on the right (StreamSplit is 220 wide; 1015+220=1235 < 1280). */}

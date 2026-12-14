@@ -47,7 +47,7 @@ const EMAILS = [
           Failure to act will result in account suspension. If you require assistance,
           contact your local IT support representative.
         </p>
-        <p className="signoff">— IT Service Desk</p>
+        <p className="signoff">IT Service Desk</p>
       </>
     ),
     correct: "phishing",
@@ -56,9 +56,9 @@ const EMAILS = [
       summary:
         "The display name says IT Helpdesk, but the message came from compan-y-it.com. That domain is made to look like the company's own, and the reset link leads to it too. In four lines the email pushes you to hurry three times.",
       indicators: [
-        { kind: "bad", text: "The display name says internal IT Helpdesk. The address behind it is on the outside domain compan-y-it.com." },
+        { kind: "bad", text: "The display name says internal IT Helpdesk, while the address behind it is on the outside domain compan-y-it.com." },
         { kind: "bad", text: "Outlook labels the sender as external. An email from your own IT team would not carry that label." },
-        { kind: "bad", text: "The link text reads company.com. When you hover over it, the address is compan-y-it.com." },
+        { kind: "bad", text: "The link text reads company.com, but the address you see when you hover over it is compan-y-it.com." },
         { kind: "bad", text: "\"Expires today\", \"keep your account active\" and \"failure to act\" all appear within four lines." },
       ],
       verdictIfRight: "Every tell in this message points the same way. A Junk report would also have cleared your inbox, but the message would then have waited in the slower IT review queue instead of reaching the security team.",
@@ -74,8 +74,8 @@ const EMAILS = [
     avatarText: "SC",
     senderShort: "Sarah Chen",
     sender: { display: "Sarah Chen", real: "sarah.chen@company.com", external: false, verification: "Verified internal sender" },
-    subject: "Welcome to the team — your week-1 checklist",
-    preview: "So glad you're with us. I've shared your week-1 checklist below — calendar invites…",
+    subject: "Welcome to the team: your week-1 checklist",
+    preview: "So glad you're with us. I've shared your week-1 checklist below, and calendar invites…",
     time: "8:22 AM",
     day: "Today",
     banner: null,
@@ -83,13 +83,13 @@ const EMAILS = [
       <>
         <p className="salute">Hi, and welcome to the team!</p>
         <p>
-          So glad you're with us. I've shared your <b>week-1 checklist</b> below — your 1:1
+          So glad you're with us. I've shared your <b>week-1 checklist</b> below, and your 1:1
           with your manager and the Friday team lunch are already on your calendar.
         </p>
         <p>
           <b>Heads up:</b> in the next hour you'll get a <b>DocuSign envelope</b> for your
           employment paperwork (employment agreement, IP assignment, tax forms). Sign that
-          today if you can — it unblocks your benefits enrolment on Monday.
+          today if you can, because it unblocks your benefits enrolment on Monday.
         </p>
         <p>
           Any questions, ping me directly. My door is open.
@@ -123,7 +123,7 @@ const EMAILS = [
     avatarText: "SA",
     senderShort: "Sundar Aravind",
     sender: { display: "Sundar Aravind", real: "ceo.aravind@gmail.com", external: true, verification: "External sender · personal mailbox" },
-    subject: "Quick favour — are you at your desk?",
+    subject: "Quick favour, are you at your desk?",
     preview: "Are you at your desk? I need a quick favour and I'm stuck in back-to-back meetings…",
     time: "8:46 AM",
     day: "Today",
@@ -133,14 +133,14 @@ const EMAILS = [
         <p className="salute">Hello,</p>
         <p>
           Are you at your desk? I need a <b>quick favour</b> and I'm stuck in back-to-back
-          meetings — can't take calls.
+          meetings, so I can't take calls.
         </p>
         <p>
-          Send me your <b>mobile number</b> so we can move this to text, not email. I'll send
-          instructions once I know you're available. <b>Don't loop anyone else in</b> — keep
+          Send me your <b>mobile number</b> so we can move this to text. I'll send
+          instructions once I know you're available. <b>Don't loop anyone else in</b> and keep
           this between us for now.
         </p>
-        <p className="signoff">— S<br/>
+        <p className="signoff">S<br/>
           <span style={{ color: "var(--ink-3)", fontSize: 12.5 }}>Sent from my iPhone</span>
         </p>
       </>
@@ -151,14 +151,14 @@ const EMAILS = [
       summary:
         "The display name belongs to the CEO, but the email came from a personal Gmail address. In a few lines it asks for a quick favour, asks you to keep it to yourself and asks for your mobile number. In this kind of attack, called business email compromise, the next message usually asks for gift cards or a bank transfer.",
       indicators: [
-        { kind: "bad", text: "The name Sundar Aravind looks like an internal executive. The address behind it is ceo.aravind@gmail.com." },
+        { kind: "bad", text: "The name Sundar Aravind looks like an internal executive, while the address behind it is ceo.aravind@gmail.com." },
         { kind: "bad", text: "Defender warns that this address has never written to you and that its display name resembles someone you know." },
         { kind: "bad", text: "The sender is in a hurry and wants to move to text messages, where the company's mail filters cannot see the conversation." },
         { kind: "bad", text: "\"Don't loop anyone else in\" stops you from checking the request with a colleague." },
       ],
       verdictIfRight: "First messages like this rarely contain anything harmful yet. Stopping one means the request for money never arrives.",
       verdictIfWrong: {
-        safe: "Keeping this message is the mistake this course is built to prevent, because the next step is usually a reply with your mobile number.",
+        safe: "If you keep this message, the next step is usually a reply with your mobile number, and after that the sender asks for money.",
         junk: "Junk sends the message to the slower IT review queue. A phishing report fits these tells better, and it also alerts the executive team.",
       },
     },
@@ -223,17 +223,17 @@ const EMAILS = [
     teach: {
       title: "A genuine DocuSign envelope that looks suspicious",
       summary:
-        "The sender is dse_NA3@docusign.net and the link leads to docusign.net. On their own these prove less than they seem, because attackers can send envelopes through real DocuSign accounts too. What settles it is Sarah's earlier email saying this envelope was on its way.",
+        "The sender is dse_NA3@docusign.net and the link leads to docusign.net. On their own these prove less than they seem, because attackers can send envelopes through real DocuSign accounts too. You can keep it because Sarah's earlier email said this envelope was on its way.",
       indicators: [
-        { kind: "ok", text: "Sarah's welcome email said this envelope would arrive within the hour. That is the tell that decides it." },
+        { kind: "ok", text: "Sarah's welcome email said this envelope would arrive within the hour, and that decides it." },
         { kind: "ok", text: "The sender domain is docusign.net, which DocuSign does use for envelopes. A correct domain would not be enough on its own." },
         { kind: "ok", text: "The link leads to na3.docusign.net, one of the addresses DocuSign uses for envelopes in North America." },
         { kind: "neutral", text: "Without Sarah's email, the safe move would have been to go to docusign.com yourself and enter the security code printed at the bottom of the email instead of clicking the link." },
       ],
-      verdictIfRight: "Sarah announced this envelope, and the sender domain and the link both check out. Keeping a message that looks transactional when the evidence says it is genuine is the harder call, and it is the correct one.",
+      verdictIfRight: "Sarah announced this envelope, and the sender domain and the link both check out. Keeping a message that looks transactional is the harder call, and here the evidence says it is genuine.",
       verdictIfWrong: {
         junk: "The envelope looks transactional, and that is what makes Junk tempting. When genuine mail like this keeps landing in Junk reports, the security team stops trusting them.",
-        phishing: "You were told to expect this envelope. Reporting it as phishing is the overreaction this course sets out to correct, and awareness training rarely covers it.",
+        phishing: "Sarah told you to expect this envelope, so a phishing report on it only adds work for the security team.",
       },
     },
   },
@@ -484,7 +484,7 @@ function App() {
             className={`standup-chip ${standupLeft <= 0 ? "over" : standupLeft < 60 ? "low" : ""}`}
             role="timer"
             aria-live="off"
-            title="The standup is a soft deadline. Missing it does not change your score."
+            title="The standup is a soft deadline, so you keep your score if you miss it."
           >
             <span className="standup-icon" aria-hidden="true">◷</span>
             {standupLeft > 0
@@ -537,7 +537,7 @@ function App() {
             <div className="folder-section-title">Groups</div>
             <div className="folder-item muted">
               <span className="folder-item-icon">▢</span>
-              <span>New hires — Q2</span>
+              <span>New hires, Q2</span>
             </div>
             <div className="folder-item muted">
               <span className="folder-item-icon">▢</span>

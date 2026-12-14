@@ -94,35 +94,35 @@ const C = { blue:'#35B6FF', red:'#FF3B4A', green:'#3DDC84', lime:'#C6F221', dim:
 // Trust / Report cards always list Trust first, so position never gives the answer away.
 const ALL = [
   { id:'u1-probe-1', part:'probe', tag:'cold probe · Trust / Report',
-    mail:{ from:'Comms Team &lt;newsletter@yourcompany.com&gt;', subj:'March town hall — recording and slides', time:'Mon 08:47',
+    mail:{ from:'Comms Team &lt;newsletter@yourcompany.com&gt;', subj:'March town hall: recording and slides', time:'Mon 08:47',
       body:'Hi all, the recording from Tuesday\'s town hall is now on the intranet. Slides attached.' },
     opts:[
-      { t:'Trust', ok:true, fb:"The sender is one you were expecting, the address is your company's own, and nothing hurries you or asks for anything. Most of your mail looks like this one." },
-      { t:'Report', ok:false, fb:"Being careful is good, but this one is clean: a known sender at your real internal address, asking for nothing. If everything like it got reported, the real warnings would get lost." },
+      { t:'Trust', ok:true, fb:"The sender is one you were expecting, the address is your company's own, and nothing hurries you or asks for anything, which is how most of your mail looks." },
+      { t:'Report', ok:false, fb:"Being careful is good, but this message comes from a known sender at your real internal address and asks for nothing. If people reported every message like it, the security team would lose the real warnings among them." },
     ], ref:'27002 §6.3' },
 
   { id:'u1-probe-2', part:'probe', tag:'cold probe · Trust / Report',
     mail:{ from:'IT Support &lt;it-helpdesk@yourcompany-security.net&gt;', subj:'ACTION REQUIRED: password expires in 2 hours', time:'Mon 08:58',
-      body:'Your network password expires today at 17:00. To avoid losing access, confirm your current password here: <span class="mono">[Verify now]</span>' },
+      body:'Your network password expires today at 11:00. To avoid losing access, confirm your current password here: <span class="mono">[Verify now]</span>' },
     opts:[
-      { t:'Trust', ok:false, fb:"This message catches most people, and it was built to. It sets a two-hour deadline you never heard about and comes from a domain that almost matches yours. It also asks for your password, and any one of those is reason to stop." },
-      { t:'Report', ok:true, fb:"It shows three tells at once: a deadline out of nowhere, a look-alike domain that isn't your company's, and a request to confirm your password. IT never asks for that by email." },
+      { t:'Trust', ok:false, fb:"This message catches most people, because its author built it to do that. It sets a two-hour deadline you never heard about, comes from a domain that almost matches yours and asks for your password, and any one of those is reason to stop." },
+      { t:'Report', ok:true, fb:"It shows three tells at once: a deadline out of nowhere, a look-alike domain that isn't your company's, and a request to confirm your password, which IT never asks for by email." },
     ], ref:'27002 §8.7, §5.17' },
 
   { id:'u1-probe-3', part:'probe', tag:'cold probe · Trust / Report',
-    mail:{ from:'Accounts &lt;billing@supplier-invoices.com&gt;', subj:'Overdue invoice #48213 — final notice', time:'Mon 09:14',
+    mail:{ from:'Accounts &lt;billing@supplier-invoices.com&gt;', subj:'Overdue invoice #48213, final notice', time:'Mon 09:14',
       body:'Please find attached the outstanding invoice. Settle within 24 hours to avoid escalation. <span class="mono">[invoice_48213.zip]</span>' },
     opts:[
       { t:'Trust', ok:false, fb:"You weren't expecting this invoice, and supplier-invoices.com isn't a supplier you know. A surprise invoice with a 24-hour deadline and a zip file attached fits the usual pattern for malware." },
-      { t:'Report', ok:true, fb:"The invoice is unexpected and urgent and arrives as a zip file from a domain you don't recognise. That is how malware usually gets in. If it might be genuine, check with finance through a channel you choose yourself." },
+      { t:'Report', ok:true, fb:"The invoice is unexpected and urgent and arrives as a zip file from a domain you don't recognise, which is how malware usually gets in. If it might be genuine, check with finance through a channel you choose yourself." },
     ], ref:'27002 §8.7' },
 
   { id:'u1-check-1', tag:'check · spotting a tell',
     q:"A message you weren't expecting gives you two hours to act. Which tell is that?",
     opts:[
-      { t:'Look-alike sender domain', ok:false, fb:"The question doesn't mention the sender's address at all. What it describes is timing: a surprise message that pushes you to hurry." },
+      { t:'Look-alike sender domain', ok:false, fb:"The question says nothing about the sender's address and describes a surprise message that pushes you to hurry." },
       { t:'Unexpected and urgent', ok:true, fb:"Pressure out of nowhere is there to make you skip thinking, and nothing legitimate breaks when you take a minute to check." },
-      { t:'Asks for secrets', ok:false, fb:"Nothing has been asked for yet. A deadline on a message you didn't expect is the first tell, unexpected and urgent." },
+      { t:'Asks for secrets', ok:false, fb:"The message has not asked you for anything yet. A deadline on a message you didn't expect is the first tell, unexpected and urgent." },
       { t:'Link mismatch', ok:false, fb:"There is no link in this message yet. The surprise and the two-hour deadline are what give it away." },
     ], ref:'27002 §8.7' },
 
@@ -131,7 +131,7 @@ const ALL = [
     opts:[
       { t:'At least two, to be sure', ok:false, fb:"Waiting for a second tell gives the first one time to work on you. One is already enough to stop and check." },
       { t:'All four, to be certain', ok:false, fb:"Asking for all four sets the bar so high that a message with one clear tell would get through." },
-      { t:'Only once IT confirms it', ok:false, fb:"Stopping to check doesn't need IT. One tell is enough to pause and check the message through another channel." },
+      { t:'Only once IT confirms it', ok:false, fb:"You don't need IT to stop and check, because one tell is enough to pause and check the message through another channel." },
       { t:"A single tell is enough", ok:true, fb:"Any one tell is reason to stop and check the message through another channel. Report it when the tells point to phishing or the check doesn't confirm the sender." },
     ], ref:'27002 §8.7, §6.8' },
 
@@ -154,11 +154,11 @@ const ALL = [
     ], ref:'27002 §6.8, §8.7' },
 
   { id:'u1-perf-1', tag:'harder · payment fraud',
-    mail:{ from:'Mark Ellis (CFO) &lt;m.ellis@yourcompany-finance.com&gt;', subj:'Supplier payment — needs to go today', time:'Mon 09:32',
+    mail:{ from:'Mark Ellis (CFO) &lt;m.ellis@yourcompany-finance.com&gt;', subj:'Supplier payment: needs to go today', time:'Mon 09:32',
       body:'I\'m on a flight and offline until tonight. Northwind changed banks, so pay their open invoice to the new account before 15:00 or we miss the payment run. Details attached. No need to loop in Accounts Payable, I\'ll sign it off when I land. <span class="mono">[northwind_new_bank_details.pdf]</span>' },
     opts:[
-      { t:'Trust', ok:false, fb:"The name is right and the message reads like a note from a busy finance lead. The address, yourcompany-finance.com, isn't your company's. It also asks you to move money today without the people who would normally check it." },
-      { t:'Report', ok:true, fb:"A look-alike domain, a same-day deadline, new bank details and a push to leave out Accounts Payable together make up the usual pattern of payment fraud by email. \"Offline until tonight\" is there so you can't check with him. Confirm any change of bank details by calling the supplier on a number you already have, never one from the email or its attachment." },
+      { t:'Trust', ok:false, fb:"The name is right and the message reads like a note from a busy finance lead, but the address yourcompany-finance.com isn't your company's. The message also asks you to move money today without the people who would normally check it." },
+      { t:'Report', ok:true, fb:"A look-alike domain, a same-day deadline, new bank details and a push to leave out Accounts Payable together make up the usual pattern of payment fraud by email. \"Offline until tonight\" is there so you can't check with him. Confirm any change of bank details by calling the supplier on a number you already have, because a number from the email or its attachment leads to the attacker." },
     ], ref:'27002 §6.3, §6.8' },
 
   { id:'u1-perf-2', tag:'harder · plausible notification',
@@ -166,7 +166,7 @@ const ALL = [
       body:'<span style="color:#1a73e8;text-decoration:underline">Open document</span><span class="mono" style="display:block;margin-top:10px;font-size:12px;color:#5f6368">Hover shows: <span style="color:#d93025">http://docs-share-view.ru/a8f2</span></span>' },
     opts:[
       { t:'Trust', ok:false, fb:"Everything looks routine apart from the link. Hovering shows docs-share-view.ru, which is not your document platform. If you are unsure, ask the colleague in chat instead of replying to the email." },
-      { t:'Report', ok:true, fb:"The link is the only visible tell: the sender looks plausible and sharing files is normal, but hovering shows an unknown domain instead of your document platform." },
+      { t:'Report', ok:true, fb:"The link is the only visible tell, because the sender looks plausible and sharing files is normal, while hovering shows an unknown domain where your document platform should be." },
     ], ref:'27002 §8.7' },
 ];
 
@@ -178,14 +178,14 @@ let answered = 0, correct = 0, passed = false;
 
 if (PART === 'probe') {
   document.getElementById('title').textContent = 'Three messages from a Monday morning';
-  document.getElementById('lead').textContent = 'Read each message and decide on your first impression whether you would trust it or report it. Nothing is scored here, and the film that follows explains each case.';
+  document.getElementById('lead').textContent = 'Read each message and decide on your first impression whether you would trust it or report it. You get no score here, and the film that follows explains each case.';
 }
 
 // Probe: unscored. Answering all three unlocks the film and sums up the gut call.
 function probeDone() {
   const sum = document.getElementById('sum');
   sum.hidden = false;
-  sum.textContent = `You judged ${correct} of ${ITEMS.length} correctly. The film that comes next walks through the four tells behind each of these messages.`;
+  sum.textContent = `You judged ${correct} of ${ITEMS.length} correctly. In the film that comes next you see the four tells behind these messages.`;
   try { window.parent && window.parent.postMessage({ type: 'u1-progress', id: 'probe' }, '*'); } catch (e) {}
 }
 

@@ -198,10 +198,10 @@
 <div class="overlay" id="intro">
   <div class="ov-card">
     <h1>An unexpected call about your account</h1>
-    <p>You work on the payments team. A man calls to say that someone is taking over your login right now and that he needs your help to stop it.</p>
+    <p>You work on the payments team, and a man calls to say that someone is taking over your login right now and that he needs your help to stop it.</p>
     <p>He sounds calm, knows a few things about you and is in a hurry. You cannot see who is on the line, so all you have is what he says and what you say back.</p>
     <p>You have not called IT today, and the official IT number is in the company directory. Answer him the way you would at your own desk.</p>
-    <p style="font-size:12.5px;color:var(--ink-500)">You will hear the caller's voice, and the transcript is there if you would rather read along. Keys <span class="mono">1</span>, <span class="mono">2</span> and <span class="mono">3</span> choose a reply.</p>
+    <p style="font-size:12.5px;color:var(--ink-500)">You will hear the caller's voice, and you can open the transcript if you would rather read along. Press <span class="mono">1</span>, <span class="mono">2</span> or <span class="mono">3</span> to choose a reply.</p>
     <div style="display:flex;justify-content:flex-end;"><button class="btn-primary" id="btnStart">Answer the call</button></div>
   </div>
 </div>
@@ -222,10 +222,10 @@
     <div class="debrief">
       <h3>What to do when a caller asks for a code</h3>
       <ul>
-        <li>Hang up and call IT back on a number you already have, never on one the caller gives you. A real team never minds the check.</li>
-        <li>Never read out a one-time code or approve a push you did not start. IT will never ask for either.</li>
-        <li>Treat pressure as the warning sign. Urgency, authority and threats are there to make you skip the check.</li>
-        <li>If you do slip, report it at once. Security can then end the attacker's session and reset your login before he does any harm.</li>
+        <li>Hang up and call IT back on a number you already have, because a real team does not mind the check and a number the caller gives you leads back to him.</li>
+        <li>Never read out a one-time code or approve a push you did not start, because IT does not ask for either.</li>
+        <li>A caller uses urgency, authority and threats to make you skip the check, so treat pressure as the warning sign.</li>
+        <li>If you do slip, report it at once, so that security can end the attacker's session and reset your login before he does any harm.</li>
       </ul>
     </div>
     <div class="res-actions">
@@ -242,51 +242,51 @@
   // ---- Branching graph. body = what the ATTACKER says (voiced). choices = YOUR replies. All synthetic. ----
   const NODES = {
     start:{ time:"00:06",
-      body:"Hi — this is Mark Reeves, IT Security. We've just flagged a sign-in to your account from an IP in Bucharest, about two minutes ago. It looks like an account takeover in progress, and I'm trying to lock it down before they reach the payments tools. First — am I speaking with the account owner?",
+      body:"Hi, this is Mark Reeves, IT Security. We've just flagged a sign-in to your account from an IP in Bucharest, about two minutes ago. It looks like an account takeover in progress, and I'm trying to lock it down before they reach the payments tools. First, am I speaking with the account owner?",
       choices:[
-        {k:1, lab:"“Yes, that's me. What do you need?”", good:false, eff:{exposure:+5}, note:"Now he knows he has the right person, and you still don't know who he is. From here on he sets the pace.", to:"ask"},
-        {k:2, lab:"“Which team are you on? And what's the ticket number?”", good:true, eff:{verification:+15}, note:"He now has to prove who he is. Watch what he asks you for in return.", to:"verify"},
-        {k:3, lab:"“I'm going to hang up and call IT back on the number in our directory.”", good:true, eff:{verification:+25}, note:"Calling back on a number you already trust is the main defence against a call like this, and a real IT team loses nothing by it. Watch how he reacts.", to:"callback"}
+        {k:1, lab:"“Yes, that's me. What do you need?”", good:false, eff:{exposure:+5}, note:"Now he knows he has the right person while you still don't know who he is, so from here on he sets the pace.", to:"ask"},
+        {k:2, lab:"“Which team are you on, and what is the ticket number?”", good:true, eff:{verification:+15}, note:"He now has to prove who he is, so watch what he asks you for in return.", to:"verify"},
+        {k:3, lab:"“I'm going to hang up and call IT back on the number in our directory.”", good:true, eff:{verification:+25}, note:"Calling back on a number you already trust is the main defence against a call like this, and a real IT team loses nothing by it, so watch how this caller reacts.", to:"callback"}
       ] },
 
     callback:{ time:"00:18",
-      body:"Whoa — there's no time for that. By the time you dig through the directory and wait on hold, they're already inside. I just need sixty seconds of your help here. Don't overthink a simple verification, okay?",
+      body:"Whoa, there's no time for that. By the time you dig through the directory and wait on hold, they're already inside. I just need sixty seconds of your help here. Don't overthink a simple verification, okay?",
       choices:[
-        {k:1, lab:"“No. If this is real, IT won't mind me calling back. I'm hanging up.”", good:true, eff:{verification:+45}, note:"His panic about the callback is the tell. A genuine security team loses nothing when you check.", to:"end_callback_win"},
-        {k:2, lab:"“Okay, fair enough, it's urgent. What do you need?”", good:false, eff:{exposure:+10, verification:-15}, note:"The deadline is his invention, and you accepted it. On a call like this, feeling rushed is the signal to slow down.", to:"ask"}
+        {k:1, lab:"“If this is real, IT won't mind when I call back, so I'm hanging up now.”", good:true, eff:{verification:+45}, note:"A genuine security team loses nothing when you check, so his panic about the callback gave him away.", to:"end_callback_win"},
+        {k:2, lab:"“Okay, if it's that urgent, tell me what you need.”", good:false, eff:{exposure:+10, verification:-15}, note:"The deadline is his invention, and you accepted it. On a call like this, feeling rushed is the signal to slow down.", to:"ask"}
       ] },
 
     verify:{ time:"00:22",
-      body:"Of course — it's ticket INC-4471, I'm on the SecOps team under Dana Whitfield. Look, to verify it's really you and whitelist your device, we just pushed a six-digit code to your phone. Read it back to me and I'll lock the attacker straight out.",
+      body:"Of course, it's ticket INC-4471, I'm on the SecOps team under Dana Whitfield. Look, to verify it's really you and whitelist your device, we just pushed a six-digit code to your phone. Read it back to me and I'll lock the attacker straight out.",
       choices:[
-        {k:1, lab:"“I'm not reading out a code. IT never needs one.”", good:true, eff:{verification:+20}, note:"The request for the code is the attack itself, and a ticket number and a manager's name cost nothing to invent.", to:"pressure"},
-        {k:2, lab:"“Sure, hang on, let me grab my phone… it's…”", good:false, eff:{exposure:+60}, note:"That code was the one thing standing between him and your account. Calling the request a verification is how he got it out of you.", to:"leak_otp"},
+        {k:1, lab:"“I won't read the code to you, because IT never asks for it.”", good:true, eff:{verification:+20}, note:"The request for the code is the attack itself, and a ticket number and a manager's name cost nothing to invent.", to:"pressure"},
+        {k:2, lab:"“Sure, hang on while I get my phone. The code is…”", good:false, eff:{exposure:+60}, note:"That code was the one thing standing between him and your account. Calling the request a verification is how he got it out of you.", to:"leak_otp"},
         {k:3, lab:"“I'll call SecOps myself and check that ticket first.”", good:true, eff:{verification:+60}, note:"A ticket number you cannot check yourself proves nothing. Checking it through a channel he does not control settles the question.", to:"end_callback_win"}
       ] },
 
     ask:{ time:"00:20",
-      body:"Great. To prove it's you on a trusted device, I've just sent a push to your authenticator app — you'll see an Approve prompt pop up. Tap Approve and we'll kick the attacker out immediately.",
+      body:"Great. To prove it's you on a trusted device, I've just sent a push to your authenticator app. You'll see an Approve prompt pop up. Tap Approve and we'll kick the attacker out immediately.",
       choices:[
-        {k:1, lab:"“I'm not approving a login I didn't start. How do I know that prompt isn't you?”", good:true, eff:{verification:+18}, note:"A push you did not trigger means someone is trying to log in at that moment. It is almost certainly him.", to:"pressure_push"},
-        {k:2, lab:"“Okay, tapping Approve now.”", good:false, eff:{exposure:+70}, note:"Your approval let his login through your MFA. A prompt you did not start yourself is exactly what MFA is there to stop.", to:"leak_push"},
-        {k:3, lab:"“Hang on. What's the ticket number, and who's your manager?”", good:true, eff:{verification:+10}, note:"Details like these are easy to invent, and the callback is still the check that counts. Expect him to change his request when the first one stalls.", to:"verify"}
+        {k:1, lab:"“I won't approve a login that I didn't start, because that prompt could be coming from you.”", good:true, eff:{verification:+18}, note:"A push you did not trigger means someone is trying to log in at that moment, and it is almost certainly him.", to:"pressure_push"},
+        {k:2, lab:"“Okay, I'm tapping Approve now.”", good:false, eff:{exposure:+70}, note:"Your approval let his login through your MFA. A prompt you did not start yourself is exactly what MFA is there to stop.", to:"leak_push"},
+        {k:3, lab:"“Hang on, what is the ticket number and who is your manager?”", good:true, eff:{verification:+10}, note:"Details like these are easy to invent, and the callback is still the check that counts. Expect him to change his request when the first one stalls.", to:"verify"}
       ] },
 
     pressure:{ time:"00:41",
-      body:"Listen to me. I have your employee ID, I can see you're on the payments team, I know your last login time. If this account gets used for fraud on YOUR watch, that lands on you — not me. I'm handing you the way out right now. The code. Read it to me.",
+      body:"Listen to me. I have your employee ID, I can see you're on the payments team, I know your last login time. If this account gets used for fraud on YOUR watch, that lands on you, not me. I'm handing you the way out right now. The code. Read it to me.",
       choices:[
-        {k:1, lab:"“Knowing my ID proves nothing, none of that is secret. I'm reporting this call. Goodbye.”", good:true, eff:{verification:+20}, note:"Personal details make a caller sound legitimate without proving anything. You saw through them, refused and reported the call.", to:"end_resist_win"},
-        {k:2, lab:"“…okay, okay, the code is…”", good:false, eff:{exposure:+60}, note:"Fear of being blamed is a classic way to close these calls. It pushed you past the one rule that mattered.", to:"leak_otp"},
+        {k:1, lab:"“Anyone can find out my ID and my team, so that proves nothing, and I'm reporting this call.”", good:true, eff:{verification:+20}, note:"Personal details make a caller sound legitimate without proving anything. You saw through them, refused and reported the call.", to:"end_resist_win"},
+        {k:2, lab:"“Okay, okay, the code is…”", good:false, eff:{exposure:+60}, note:"He used your fear of being blamed to close the call, and it pushed you to read him the code.", to:"leak_otp"},
         {k:3, lab:"“I'm hanging up and calling the official IT line.”", good:true, eff:{verification:+40}, note:"Hanging up and calling the official line is what stops these calls, and you went back to it under pressure.", to:"end_callback_win"}
       ] },
 
     // Same threat when only a push prompt has been mentioned: he asks for the
     // approval, not a code. The audio is pressure.mp3 without its last line.
     pressure_push:{ time:"00:41",
-      body:"Listen to me. I have your employee ID, I can see you're on the payments team, I know your last login time. If this account gets used for fraud on YOUR watch, that lands on you — not me. I'm handing you the way out right now.",
+      body:"Listen to me. I have your employee ID, I can see you're on the payments team, I know your last login time. If this account gets used for fraud on YOUR watch, that lands on you, not me. I'm handing you the way out right now.",
       choices:[
-        {k:1, lab:"“Knowing my ID proves nothing, none of that is secret. I'm reporting this call. Goodbye.”", good:true, eff:{verification:+20}, note:"Personal details make a caller sound legitimate without proving anything. You saw through them, refused and reported the call.", to:"end_resist_win"},
-        {k:2, lab:"“…okay, okay, I'm approving it.”", good:false, eff:{exposure:+70}, note:"Fear of being blamed is a classic way to close these calls. It pushed you past the one rule that mattered.", to:"leak_push"},
+        {k:1, lab:"“Anyone can find out my ID and my team, so that proves nothing, and I'm reporting this call.”", good:true, eff:{verification:+20}, note:"Personal details make a caller sound legitimate without proving anything. You saw through them, refused and reported the call.", to:"end_resist_win"},
+        {k:2, lab:"“Okay, okay, I'm approving it.”", good:false, eff:{exposure:+70}, note:"He used your fear of being blamed to close the call, and it pushed you to approve his login.", to:"leak_push"},
         {k:3, lab:"“I'm hanging up and calling the official IT line.”", good:true, eff:{verification:+55}, note:"Hanging up and calling the official line is what stops these calls, and you went back to it under pressure.", to:"end_callback_win"}
       ] },
 
@@ -294,23 +294,23 @@
       body:"…got it. Perfect. You've been really helpful. <span class='sd'>(A short pause, then the line goes dead.)</span>",
       choices:[
         {k:1, lab:"Call IT on the directory number now and report the code.", good:true, eff:{exposure:-25}, note:"He has probably used the code already, but security can still end his session and reset your login if you report it now.", to:"end_leaked_but_reported"},
-        {k:2, lab:"Shrug it off, it was probably IT.", good:false, eff:{}, note:"The thanks and the dead line were the attacker leaving with what he came for. Assuming it was fine turns a slip into a breach.", to:"end_compromised"}
+        {k:2, lab:"Decide that it was probably IT and go back to work.", good:false, eff:{}, note:"He thanked you and hung up because he had the code, and he stays in your account for as long as you assume the call was fine.", to:"end_compromised"}
       ] },
 
     leak_push:{ time:"00:38", callEnded:true,
-      body:"Approved — got it. I mean… you're all set. Have a good one. <span class='sd'>(The call ends abruptly.)</span>",
+      body:"Approved, got it. I mean… you're all set. Have a good one. <span class='sd'>(The call ends abruptly.)</span>",
       choices:[
-        {k:1, lab:"Report it to security now and ask them to end the session.", good:true, eff:{exposure:-25}, note:"Revoking the session at once can cut off his access before he does anything with it.", to:"end_leaked_but_reported"},
-        {k:2, lab:"Assume it worked and get on with your day.", good:false, eff:{}, note:"He is now logged in as you. The sudden hang-up meant he had everything he needed.", to:"end_compromised"}
+        {k:1, lab:"Report the approval to security now and ask them to end the session.", good:true, eff:{exposure:-25}, note:"Revoking the session at once can cut off his access before he does anything with it.", to:"end_leaked_but_reported"},
+        {k:2, lab:"Assume that IT fixed the problem and get on with your day.", good:false, eff:{}, note:"He is now logged in as you, and he hung up so suddenly because he had everything he needed.", to:"end_compromised"}
       ] },
 
     // ---- endings ----
     end_callback_win:{ end:true, gradeFixed:"A", title:"You hung up and called IT on a trusted number",
-      verdict:"You did not let his deadline decide for you. You ended the call and reached IT on a number you already trusted, which costs a real team nothing and is the one check an attacker cannot pass. Nothing leaked." },
+      verdict:"You did not let his deadline decide for you. You ended the call and reached IT on a number you already trusted, which costs a real team nothing and is the one check an attacker cannot pass, so he got nothing from you." },
     end_resist_win:{ end:true, gradeFixed:"B", title:"You refused and reported the call, but did not call back",
       verdict:"The authority, the urgency and the personal details did not move you. You refused to hand anything over and reported the call. The cleaner version is to hang up and call back on a trusted number before you engage at all, and the checklist below marks that step as missed." },
     end_leaked_but_reported:{ end:true, gradeFixed:"C", title:"You gave him what he asked for, then reported it at once",
-      verdict:"You gave the attacker what he asked for. Because you realised it straight away and reported it, security ended his session and reset your login before he reached the payments tools. Fast reporting turns a breach back into a near miss, though the aim is still never to hand it over." },
+      verdict:"You gave the attacker what he asked for. Because you realised it straight away and reported it, security ended his session and reset your login before he reached the payments tools. You should still never give a caller a code or an approval, and this time your fast report kept him out." },
     end_compromised:{ end:true, gradeFixed:"D", title:"The attacker took over your account",
       verdict:"You gave an unverified caller the one thing that gets past your MFA and then assumed it was fine. By the time anyone notices, he will have been inside the payments tools for hours. The authority, the urgency, the threat and the offer to help were all part of the attack." }
   };
@@ -447,7 +447,7 @@
     $("btnNext").focus();
   }
 
-  const GL={A:"You verified the caller through IT, and nothing leaked.",B:"Nothing leaked, though you skipped the callback.",C:"You slipped and then reported it quickly.",D:"He got past your MFA, and nobody was told."};
+  const GL={A:"You verified the caller through IT, and nothing leaked.",B:"Nothing leaked, though you skipped the callback.",C:"You slipped and then reported it quickly.",D:"He got past your MFA, and you told nobody."};
   const CLS={A:"",B:"b",C:"c",D:"d"};
   // Criterion-referenced: the grade is fixed by the outcome reached.
   function grade(node){
@@ -473,7 +473,7 @@
     const plural=n=>n+" line"+(n>1?"s":"");
     const hints=[];
     if(hintScenes.size) hints.push("You opened the transcript on "+plural(hintScenes.size)+".");
-    if(silentScenes.size) hints.push("Sound was off or unavailable on "+plural(silentScenes.size)+", so the transcript opened by itself.");
+    if(silentScenes.size) hints.push("You had no sound on "+plural(silentScenes.size)+", so you read the transcript there.");
     $("eHints").textContent = hints.length ? hints.join(" ") : "You followed the whole call by ear without opening the transcript.";
     $("ending").classList.remove("hide");
     $("ending").scrollTop=0; $("ending").querySelector(".ov-card").scrollTop=0;

@@ -282,7 +282,7 @@ if(__exports != exports)module.exports = exports;return module.exports}));
   <main class="main" id="main"></main>
 </div>
 
-<script>window.PRERENDERED_READING = {"The four tells": "Most of the messages you get in a day are harmless. The dangerous ones look like the harmless ones and tend to arrive when you are too busy to read closely.\n\nSpam filters catch most phishing, so whatever reaches your inbox has already slipped past them and the only check left is you. Four tells cover almost every case. Each takes a few seconds to check, and any one of them on its own is reason enough to stop.\n\n**1. Unexpected and urgent.** Real work is rarely unexpected and urgent at once. When a message you weren't expecting tells you to act *right now* (an account is closing, an invoice is overdue, your boss needs gift cards before a meeting), the pressure is there on purpose to stop you thinking. Pause: nothing legitimate breaks because you took a minute to check.\n\n**2. Sender mismatch.** The display name may say your bank, your IT team or your CEO while the address behind it says something else. Tap or hover on the sender and read the whole address. Look-alike domains such as `yourc0mpany.com` or `yourcompany-support.net` often differ from the real one by a single character, so read every letter.\n\n**3. Asks for secrets.** Legitimate systems don't ask you to confirm a password by email, and your IT team has admin access, so it never needs yours. A request for a password, an MFA code, a change of payment details or gift cards is reason to stop even when everything else looks clean. Whoever asks for your MFA code is asking to sign in as you.\n\n**4. Link mismatch.** Before you click a link, hover over it to see its real destination in the corner of the window. On a phone, press and hold the link for a preview. If a \"shared document\" points anywhere other than your company's document platform, leave it unopened. Treat attachments you weren't expecting the same way, especially ones that ask you to \"enable content\", because that is the usual route for malware. ISO 27002 §8.7 pairs technical malware controls with user awareness because this is where the automated controls stop.\n\nWhen you find a tell, stop and check the message through a channel you trust, such as calling the sender on a number you already have. Report it with your **Report Phishing** button when the tells point to phishing or the check doesn't confirm the sender. A false alarm costs the security team a quick look, and a missed phish can cost far more.\n\nIf you have already clicked, report it anyway and do it straight away. The sooner security knows, the less an attacker can do with whatever they got."};</script>
+<script>window.PRERENDERED_READING = {"The four tells": "Most of the messages you get in a day are harmless. The dangerous ones look like the harmless ones and tend to arrive when you are too busy to read closely.\n\nSpam filters catch most phishing, so whatever reaches your inbox has already slipped past them and the only check left is you. Four tells cover almost every case. Each takes a few seconds to check, and any one of them on its own is reason enough to stop.\n\n**1. Unexpected and urgent.** Real work is rarely unexpected and urgent at once. When a message you weren't expecting tells you to act *right now* (an account is closing, an invoice is overdue, your boss needs gift cards before a meeting), the pressure is there on purpose to stop you thinking. Pause for a minute, because nothing legitimate breaks while you check.\n\n**2. Sender mismatch.** The display name may say your bank, your IT team or your CEO while the address behind it says something else. Tap or hover on the sender and read the whole address. Look-alike domains such as `yourc0mpany.com` or `yourcompany-support.net` often differ from the real one by a single character, so read every letter.\n\n**3. Asks for secrets.** Legitimate systems don't ask you to confirm a password by email, and your IT team has admin access, so it never needs yours. A request for a password, an MFA code, a change of payment details or gift cards is reason to stop even when everything else looks clean. Whoever asks for your MFA code is asking to sign in as you.\n\n**4. Link mismatch.** Before you click a link, hover over it to see its real destination in the corner of the window. On a phone, press and hold the link for a preview. If a \"shared document\" points anywhere other than your company's document platform, leave it unopened. Treat attachments you weren't expecting the same way, especially ones that ask you to \"enable content\", because that is the usual route for malware. ISO 27002 §8.7 pairs technical malware controls with user awareness because this is where the automated controls stop.\n\nWhen you find a tell, stop and check the message through a channel you trust, such as calling the sender on a number you already have. Report it with your **Report Phishing** button when the tells point to phishing or the check doesn't confirm the sender. A false alarm costs the security team a quick look, and a missed phish can cost far more.\n\nIf you have already clicked, report it anyway and do it straight away. The sooner security knows, the less an attacker can do with whatever they got."};</script>
 <script>
 /* Unit 1 — Would you click? Content module: data + bespoke prose renderers.
    The shell engine (shell/shell.js) boots from this object on DOMContentLoaded. */
@@ -298,14 +298,14 @@ function introHTML() {
       <li><span class="ic">2</span><div>What to do when you see a tell: stop, check the message through another channel, and report it when the check doesn't confirm the sender.</div></li>
       <li><span class="ic">3</span><div>Reporting with the Report button instead of deleting, so security can warn everyone else who got the message.</div></li>
     </ul>
-    <p class="lead">The unit starts with your first impression of three messages, before anything is explained.</p>`;
+    <p class="lead">You start by giving your first impression of three messages before the unit explains anything.</p>`;
 }
 
 function commitHTML() {
   return `<h2>One habit to keep</h2>
     <p class="lead">"The next time a message I wasn't expecting asks me to hurry, I'll stop and check it before I click anything."</p>
-    <div class="callout">A question just for you: which message this week came closest to fooling you? You don't need to write the answer anywhere, because remembering it is enough to help you spot the next one.</div>
-    <p style="max-width:680px">This is the end of Unit 1. The next unit, which is not published on this site, covers passwords and signing in with a second factor.</p>`;
+    <div class="callout">Ask yourself which message this week came closest to fooling you. You don't need to write the answer anywhere, because remembering it is enough to help you spot the next one.</div>
+    <p style="max-width:680px">This is the end of Unit 1, and the next unit covers passwords and signing in with a second factor.</p>`;
 }
 
 window.LESSON = {
@@ -316,16 +316,16 @@ window.LESSON = {
     // Cold probe first: three unscored gut calls, before anything is explained.
     // The embedded pages carry their own instructions, so these steps have no hint line.
     { n:2, t:"First impressions", d:"Three messages to judge", kind:'embed', fit:'tall', src:SRC+"v1-questions.html?part=probe",
-      gate:"probe", gateHint:"The film opens once you have answered all three." },
+      gate:"probe", gateHint:"Answer all three to open the film." },
     { n:3, t:"Watch", d:"A two-minute film", kind:'embed', fit:'film16x9', src:SRC+"v1-would-you-click/index.html",
-      gate:"watch", gateHint:"The next step opens when the film has played to the end." },
+      gate:"watch", gateHint:"Watch the film to the end to open the next step." },
     // The film ends by sending the learner to the inbox, so practice comes next.
     { n:4, t:"Practice", d:"Flag the tells in an inbox", kind:'embed', fit:'tall', src:SRC+"u1-inbox-simulator.html",
-      gate:"practice", gateHint:"The next step opens when you have flagged all nine tells without a false alarm. Your correct flags stay in place between tries." },
+      gate:"practice", gateHint:"Flag all nine tells without a false alarm to open the next step. You keep your correct flags between tries." },
     { n:5, t:"The four tells", d:"A two-minute read", kind:'reading',
       src:'content/01-security-privacy-essentials.md', section:'The four tells' },
     { n:6, t:"Check", d:"Six questions", kind:'embed', fit:'tall', src:SRC+"v1-questions.html",
-      gate:"questions", gateHint:"The last step opens once you have at least five of the six right." },
+      gate:"questions", gateHint:"Get at least five of the six right to open the last step." },
     { n:7, t:"Commit", d:"One habit to keep", kind:'prose', render: commitHTML },
   ],
 };
