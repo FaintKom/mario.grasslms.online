@@ -9,10 +9,20 @@
  *           data-back="../../" defer></script>
  * data-shot and data-back are resolved against the page URL. Optional
  * data-back-label renames the back link (default "Back to portfolio").
+ *
+ * Optional data-fit-min="640" keeps the simulation open in windows from that
+ * width up to 899 px: the script scales #app (or the element named in
+ * data-fit) down so that it is laid out 900 px wide, and the notice appears
+ * only below data-fit-min. The page must take its height from
+ * var(--fit-vh, 100vh), which the script sets to the height before scaling.
  */
 (function () {
   var script = document.currentScript;
-  var mq = window.matchMedia("(max-width: 899px)");
+  var DESIGN = 900;
+  var fitMin = parseInt(script && script.dataset.fitMin, 10) || 0;
+  var fitSel = (script && script.dataset.fit) || "#app";
+  var minWidth = fitMin || DESIGN;
+  var mq = window.matchMedia("(max-width: " + (minWidth - 1) + "px)");
   var KEY = "desktop-only-dismissed";
 
   function dismissed() {
@@ -51,7 +61,7 @@
     box.innerHTML =
       '<div class="do-in">' +
         '<h1 id="desktop-only-h" tabindex="-1">This simulation needs a computer screen</h1>' +
-        "<p>The simulation recreates a desktop workspace and needs a screen at least 900 pixels wide. The screenshot below shows what it looks like there, and you can copy the link to open it later on a computer.</p>" +
+        "<p>The simulation recreates a desktop workspace and needs a screen at least " + minWidth + " pixels wide. The screenshot below shows what it looks like there, and you can copy the link to open it later on a computer.</p>" +
         (shot ? '<img alt="Screenshot of the simulation on a desktop screen" src="' + new URL(shot, location.href).href + '">' : "") +
         '<div class="do-a">' +
           '<button type="button" class="do-p" data-do="copy">Copy link</button>' +
@@ -104,8 +114,28 @@
 
   function update() { if (mq.matches) build(); else teardown(); }
 
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build);
-  else build();
+  // Between data-fit-min and 899 px the simulation is scaled down to fit the window.
+  function fit() {
+    var el = document.querySelector(fitSel);
+    if (!el) return;
+    var w = window.innerWidth;
+    var z = w >= fitMin && w < DESIGN ? w / DESIGN : 1;
+    var root = document.documentElement;
+    if (z === 1) {
+      el.style.zoom = "";
+      root.style.removeProperty("--fit-vh");
+    } else {
+      el.style.zoom = z;
+      root.style.setProperty("--fit-vh", window.innerHeight / z + "px");
+    }
+  }
+  function start() {
+    build();
+    if (fitMin) { fit(); window.addEventListener("resize", fit); }
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
   if (mq.addEventListener) mq.addEventListener("change", update);
   else if (mq.addListener) mq.addListener(update);
 })();

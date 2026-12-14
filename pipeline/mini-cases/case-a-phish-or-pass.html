@@ -285,7 +285,7 @@
 
   /* ───────── Main 3-pane layout ───────── */
   .main {
-    height: calc(100vh - 48px - 44px);
+    height: calc(var(--fit-vh, 100vh) - 48px - 44px);
     display: grid;
     grid-template-columns: 220px 380px 1fr;
     min-height: 0;
@@ -1249,7 +1249,7 @@
     .rb-meta > span { display: none; }
   }
 </style>
-<script src="../_shared/desktop-only.js" data-shot="shots/case-a.jpg" data-back="../../" defer></script>
+<script src="../_shared/desktop-only.js" data-shot="shots/case-a.jpg" data-back="../../" data-fit-min="640" defer></script>
 </head>
 <body>
 <div class="portfolio-back-bar" style="position:fixed;bottom:12px;left:12px;z-index:9999;font-family:ui-monospace,'Cascadia Code',Consolas,monospace;font-size:11px;letter-spacing:.06em;">
@@ -1261,6 +1261,24 @@
 <script src="../_shared/vendor/react.production.min.js"></script>
 <script src="../_shared/vendor/react-dom.production.min.js"></script>
 <script src="case-a-app.js"></script>
+<script>window.CASE_INTRO = [
+ {
+  "title": "Your first inbox",
+  "text": "You are a new hire in your first week, and four messages wait in your inbox. Read each one and decide whether to keep it or report it."
+ },
+ {
+  "target": "section.list",
+  "title": "Open each message",
+  "text": "Click a message here to open it, then check who sent it and where its links lead."
+ },
+ {
+  "target": ".rb-report-wrap",
+  "parent": true,
+  "title": "Make your decision",
+  "text": "Choose \"Looks fine\" to keep the message, or open \"Report\" to report it as junk or as phishing."
+ }
+];</script>
+<script src="../_shared/coach-intro.js" defer></script>
 
 </body>
 </html>
