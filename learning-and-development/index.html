@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Mario Rafael Becerra Dueñas: how I work</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#fbfcf7;--ink-900:#0d150d;--ink-700:#232b22;--ink-500:#485444;--ink-200:#c4cdbe;--ink-50:#f3f5ef;
+  --sun-400:#ffd84d;--lagoon-600:#12798f;--lagoon-800:#0a4652;--green-700:#07683f;--green-500:#17915e;
+  --clay-600:#c1401d;--green-900:#0a3d24;--green-800:#054d2f;--green-300:#8fd770;--green-100:#d4f1c4;--green-50:#ecf9e7;
+  --display:"Archivo",system-ui,sans-serif;--body:"Manrope",system-ui,sans-serif;
+  --gutter:clamp(16px,4vw,56px);--section:clamp(48px,7vw,96px);--plinth:clamp(18px,2.4vw,32px);
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--paper);color:var(--ink-900);font-family:var(--body);font-size:17px;font-weight:500;line-height:1.6;padding-bottom:56px}
+::selection{background:var(--sun-400)}
+h1,h2,h3,h4{font-family:var(--display);font-weight:850;font-variation-settings:"wdth" 112;letter-spacing:-.02em;line-height:1.04;margin:0}
+h1{font-size:clamp(32px,4.2vw,56px)}
+h2{font-size:clamp(30px,3.2vw,46px)}
+h3{font-size:clamp(20px,1.7vw,24px);line-height:1.12}
+h4{font-size:18px;line-height:1.2;letter-spacing:-.01em}
+p{margin:0 0 16px;max-width:66ch}
+p:last-child{margin-bottom:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--lagoon-600);outline-offset:3px;border-radius:4px}
+
+.top{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:3px solid var(--ink-900);display:flex;justify-content:space-between;align-items:center;gap:20px;padding:12px var(--gutter)}
+.top .name{font-family:var(--display);font-weight:850;font-variation-settings:"wdth" 112;font-size:20px;letter-spacing:-.02em;text-decoration:none}
+.top nav{display:flex;gap:22px}
+.top nav a{font-weight:700;font-size:16px;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.top nav a:hover{text-decoration-color:var(--clay-600)}
+
+.col{max-width:1180px;margin:0 auto;padding:0 var(--gutter)}
+section{padding:var(--section) 0;border-bottom:3px solid var(--ink-900)}
+section.band{background:var(--ink-50)}
+.wall{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:36px}
+.wall p{font-size:18px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.gap{margin-top:40px}
+.sub{margin:56px 0 20px}
+
+.exhibit{border:3px solid var(--ink-900);border-radius:6px;overflow:hidden;box-shadow:0 18px 40px -26px rgba(13,21,13,.45);background:var(--paper)}
+.plinth{padding:var(--plinth);background:var(--c,var(--lagoon-600))}
+.placard{padding:clamp(20px,2.4vw,32px);border-top:3px solid var(--ink-900);font-size:16px;line-height:1.55}
+.placard h3{margin-bottom:12px}
+.placard.sun{background:var(--sun-400)}
+.placard.sun p{max-width:80ch}
+
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--ink-900);color:var(--sun-400);border:2px solid var(--ink-900);border-radius:999px;padding:12px 18px;font-weight:800;font-size:15px;line-height:1;text-decoration:none;transition:transform .2s var(--ease)}
+.pill:hover{transform:translateY(-2px)}
+.plain{font-weight:800;font-size:15px;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.rowlinks{margin-top:14px}
+.acts{display:flex;flex-wrap:wrap;gap:14px 18px;align-items:center}
+
+.step{display:grid;grid-template-columns:48px minmax(0,.8fr) minmax(0,1.7fr);gap:8px 24px;align-items:start;padding:22px var(--plinth);border-top:2px solid var(--ink-900)}
+.step:first-child{border-top:0}
+.step .num{width:48px;height:48px;border-radius:999px;background:var(--sun-400);border:3px solid var(--ink-900);display:grid;place-items:center;font-family:var(--display);font-weight:850;font-size:20px}
+.step h3{padding-top:10px}
+.step p{font-size:16px;line-height:1.55;padding-top:8px}
+
+.tbl{width:100%;border-collapse:collapse;font-size:16px;line-height:1.55}
+.tbl th{background:var(--ink-900);color:var(--paper);text-align:left;font-weight:800;font-size:15px;padding:14px 22px}
+.tbl td{padding:20px 22px;border-top:2px solid var(--ink-900);vertical-align:top}
+.tbl tbody tr:first-child td{border-top:0}
+.tbl td:first-child{width:32%;font-family:var(--display);font-weight:850;font-variation-settings:"wdth" 112;font-size:19px;line-height:1.2;letter-spacing:-.01em}
+.tbl td small{display:block;font-family:var(--body);font-variation-settings:normal;font-size:15px;font-weight:600;letter-spacing:0;margin-top:6px;color:var(--ink-500)}
+
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.cards.pair{grid-template-columns:1fr 1fr}
+.card{display:flex;flex-direction:column}
+.card .placard{flex:1;display:flex;flex-direction:column;gap:12px}
+.card .placard h3,.card .placard p{margin:0}
+.card .pill{align-self:flex-start;margin-top:auto}
+.screen{aspect-ratio:16/10;background:var(--ink-900);border-radius:6px;overflow:hidden;box-shadow:0 10px 24px -12px rgba(0,0,0,.6)}
+.screen img,.screen video{width:100%;height:100%;object-fit:cover;display:block}
+.screen video{object-fit:contain;background:#000}
+
+.flow{display:grid;grid-template-columns:1fr auto 1.1fr;gap:20px;align-items:center}
+.flow .src{display:grid;gap:10px}
+.box{border:2px solid var(--ink-900);border-radius:6px;background:var(--paper);padding:12px 16px;font-size:16px;line-height:1.35}
+.box b{font-weight:800}
+.arrow{width:44px;height:44px}
+.report{border:3px solid var(--ink-900);border-radius:6px;background:var(--paper);overflow:hidden}
+.report .head{background:var(--ink-900);color:var(--paper);padding:12px 16px;font-weight:800;font-size:15px}
+.report .row{padding:12px 16px;border-top:1px solid var(--ink-200);font-size:16px}
+.report .row:first-of-type{border-top:0}
+
+.week{display:grid;grid-template-columns:1fr 2.1fr 1fr;gap:12px}
+.day{border:2px solid var(--paper);border-radius:6px;padding:18px;color:var(--paper);background:rgba(251,252,247,.14);display:grid;gap:8px;align-content:start}
+.day.meet{background:var(--paper);color:var(--ink-900)}
+.day b{font-weight:800;font-size:15px}
+.day p{font-size:15px;line-height:1.5;margin:0}
+
+.blocks{display:grid;grid-template-columns:1fr 1fr;gap:36px 40px}
+.block{border-top:3px solid var(--ink-900);padding-top:16px}
+.block h3{margin-bottom:12px}
+.blocks.first{grid-template-columns:1fr;margin-bottom:36px}
+.blocks.three{grid-template-columns:repeat(3,1fr);gap:32px 32px}
+.block h4{margin-bottom:10px}
+.lede{max-width:78ch;margin:0 0 28px}
+.two.after{margin-top:44px}
+.blocks.first p{max-width:78ch}
+
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:32px 0 24px}
+.fact{border:3px solid var(--ink-900);border-radius:6px;background:var(--paper);padding:18px 20px;font-size:16px;line-height:1.45}
+.fact b{display:block;font-family:var(--display);font-weight:850;font-variation-settings:"wdth" 112;font-size:24px;line-height:1.15;letter-spacing:-.01em;margin-bottom:8px}
+.where{font-size:18px;max-width:86ch}
+.params{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+.params .box{padding:14px 16px}
+.tbl.three td:first-child{width:36%}
+.tbl.three td:nth-child(2){width:32%}
+.tbl.list td:first-child{width:28%}
+.tools{display:grid;gap:24px}
+.tool{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+.tool .plinth{display:grid;align-content:center}
+.tool .placard{border-top:0;border-left:3px solid var(--ink-900);display:grid;align-content:start;gap:12px}
+.tool .placard h3,.tool .placard h4,.tool .placard p{margin:0}
+
+.gen{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.gen>div{display:grid;gap:10px;align-content:start}
+.gen .box{display:flex;gap:12px;align-items:baseline}
+.gen .n{font-family:var(--display);font-weight:850;font-size:18px}
+
+.contact{background:var(--green-800);color:var(--paper);border-bottom:0}
+.contact h2{font-size:clamp(40px,5vw,72px);font-variation-settings:"wdth" 115;color:var(--sun-400);margin-bottom:20px}
+.contact p{font-size:18px;color:var(--green-100)}
+.ways{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.ways a{border:2px solid var(--green-300);border-radius:999px;padding:14px 20px;font-weight:800;font-size:16px;line-height:1;text-decoration:none;transition:background-color .2s var(--ease)}
+.ways a:hover{background:var(--green-700)}
+
+.plan{position:fixed;left:0;right:0;bottom:0;height:48px;z-index:20;background:var(--paper);border-top:3px solid var(--ink-900);display:flex;overflow-x:auto;scrollbar-width:none}
+.plan::-webkit-scrollbar{display:none}
+.plan a{flex:1 0 auto;display:grid;place-items:center;padding:0 16px;font-weight:700;font-size:14px;text-decoration:none;border-right:1px solid var(--ink-200);white-space:nowrap;transition:background-color .3s var(--ease)}
+.plan a[aria-current="true"]{background:var(--sun-400)}
+
+@media (max-width:1000px){
+  .wall,.two,.tool,.blocks,.blocks.three,.cards,.cards.pair{grid-template-columns:1fr}
+  .params,.facts{grid-template-columns:1fr 1fr}
+  .wall{align-items:start;gap:16px}
+  .tool .placard{border-left:0;border-top:3px solid var(--ink-900)}
+  .flow{grid-template-columns:1fr}
+  .flow .arrow{transform:rotate(90deg);justify-self:center}
+}
+@media (max-width:760px){
+  body{font-size:16px}
+  .top nav a:first-child{display:none}
+  .step{grid-template-columns:48px minmax(0,1fr)}
+  .step p{grid-column:2;padding-top:0}
+  .week,.gen,.params,.facts{grid-template-columns:1fr}
+  .fact{padding:14px 16px}
+  .fact b{font-size:21px;margin-bottom:4px}
+  .tbl td[data-h]::before{content:attr(data-h);display:block;font-weight:800;font-size:14px}
+  .tbl td[data-h]{padding-top:8px}
+  .tbl thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:auto}
+  .tbl td:first-child,.tbl.three td:first-child,.tbl.three td:nth-child(2),.tbl.list td:first-child{width:auto}
+  .tbl td:first-child{padding-bottom:6px}
+  .tbl td+td{border-top:0;padding-top:0}
+  .tbl tr+tr td:first-child{border-top:2px solid var(--ink-900)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="name" href="#start">Mario Rafael Becerra Dueñas</a>
+  <nav>
+    <a href="https://mario.grasslms.online/">Portfolio</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+
+<section id="start">
+  <div class="col">
+    <h1>How I work in learning and development</h1>
+    <div class="facts">
+      <div class="fact"><b>More than nine years</b> in learning design, in EdTech companies and in a corporate L&amp;D department</div>
+      <div class="fact"><b>50+ courses</b> for EdTech products and for employees inside companies</div>
+      <div class="fact"><b>Two remote teams</b> a team of five instructional designers that I built and a content team of seven that I lead now</div>
+      <div class="fact"><b>58 instructional designers</b> that I trained and helped to grow in their work</div>
+      <div class="fact"><b>Several thousand employees</b> in the company where I built the onboarding and moved the courses to a new LMS</div>
+      <div class="fact"><b>About 60% less time</b> for the L&amp;D teams to produce content with the AI tools and automations I built</div>
+    </div>
+  </div>
+</section>
+
+<section id="requests" class="band">
+  <div class="col">
+    <div class="wall">
+      <h2>How I handle a learning request</h2>
+      <p>I take every request through the same steps, from the first conversation with a team lead to the report to top management after the launch.</p>
+    </div>
+
+    <div class="exhibit">
+      <div class="step">
+        <span class="num" aria-hidden="true">1</span>
+        <h3>A team lead brings a request</h3>
+        <p>Most requests come from a team lead who asks for training for the team, and some come from the employees themselves. I treat each request as a problem to solve, because the answer can be a course, a tool, a short guide or a change in the process.</p>
+      </div>
+      <div class="step">
+        <span class="num" aria-hidden="true">2</span>
+        <h3>I check whether a course will help</h3>
+        <p>I ask the team lead to describe the problem and to name the result they want as a number we can check later, because what a team asks for often differs from what it needs. Then I watch how people do the task and compare them with colleagues who do it well, and this shows me what stops the others. I plan a course when people lack knowledge or practice, and I build a tool or write a short guide when they have the skill and lack a tool or a clear instruction. When the cause is in the process itself, I propose a change to the team lead.</p>
+      </div>
+      <div class="step">
+        <span class="num" aria-hidden="true">3</span>
+        <h3>I estimate the time, the resources and the order of work</h3>
+        <p>I count the hours my team needs and the hours employees will spend learning, because the company pays for both. Next I list the experts and the tools we need and set the order of the work with a date for each stage.</p>
+      </div>
+      <div class="step">
+        <span class="num" aria-hidden="true">4</span>
+        <h3>Top management approves the estimate</h3>
+        <p>I send top management the estimate together with the result the team lead expects, and we start to build after they approve it.</p>
+      </div>
+      <div class="step">
+        <span class="num" aria-hidden="true">5</span>
+        <h3>We build it in stages</h3>
+        <p>My team builds the course or the tool in stages and shows each stage to the team lead, which lets us correct mistakes early. After the launch I show top management what we did and what came of it.</p>
+      </div>
+      <div class="placard sun">
+        <h3>When the team cannot take every request</h3>
+        <p>I rate every request by the same parameters and start with the one that gives a team the most help for the hours it costs us. For example, a tool that takes work off a whole team goes before a short guide.</p>
+        <div class="params">
+          <div class="box"><b>Urgency</b><br>How soon the team needs the result and what happens if it comes late</div>
+          <div class="box"><b>Reach</b><br>How many people the request affects</div>
+          <div class="box"><b>Effect</b><br>How much work or how many mistakes it removes for the team</div>
+          <div class="box"><b>Cost</b><br>How many hours it takes from my team and from the learners</div>
+        </div>
+        <p>I show this order to the team leads, so that each of them knows when the work on their request starts.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="courses">
+  <div class="col">
+    <div class="wall">
+      <h2>Courses I build from scratch</h2>
+      <p>I start a new course from what a person must be able to do at work after it. Then I plan the practice and the checks for these actions and write the theory last, because every part of it has to serve a task.</p>
+    </div>
+
+    <div class="exhibit">
+      <table class="tbl">
+        <thead><tr><th scope="col">Where</th><th scope="col">What I built</th></tr></thead>
+        <tbody>
+          <tr><td>Yandex Practicum</td><td><p>I built reskilling programmes for people who learn a new profession and upskilling programmes for people who go deeper in their own field. I worked on programmes in UX/UI, graphic design, product management and project management together with designers, developers and reviewers.</p><div class="acts rowlinks"><a class="plain" href="https://practicum.yandex.ru/graphic-designer/" target="_blank" rel="noopener">Graphic designer</a><a class="plain" href="https://practicum.yandex.ru/interface-designer/" target="_blank" rel="noopener">Interface designer, UX/UI</a></div></td></tr>
+          <tr><td>BEAM Institute of Technology</td><td><p>Together with experts from Billigence I built a data governance course from scratch, and I also worked on the institute's programmes about AI. For the data governance course I started from the needs analysis, designed the structure of the programme, produced the content and the video and checked the quality.</p><div class="acts rowlinks"><a class="plain" href="https://beaminstitute.de/" target="_blank" rel="noopener">beaminstitute.de</a></div></td></tr>
+          <tr><td>SIT Programming School</td><td><p>When the company turned an old programming school into a new one, I built its learning and development department from scratch. I set up the processes and built training for the instructional designers, the administrators and the teachers, so that each of them knew the product and did their work the right way.</p></td></tr>
+          <tr><td>Corporate L&amp;D department <small>Company name under NDA</small></td><td><p>In a company of several thousand people I built and updated the courses that every employee had to take, which were the onboarding, the compliance courses and the security training.</p><p>A new employee in any role learned the company's processes and tools in the onboarding and took a short course on how to use their Mac or Windows computer. I updated the compliance courses when a law changed and the compliance department sent a request, and GDPR was one of these courses.</p><p>I also built courses at the request of separate departments. For the security department I launched a programme for security champions, a few people in each team whom we trained to take part of the department's load.</p></td></tr>
+          <tr><td>Algonova</td><td><p>I received a request for a two-month AI training for teachers and instructional designers. I developed the training, and in those two months they started to use AI in their work and to do the work faster with the same quality.</p></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sub">
+      <h3>Examples of interactive courses</h3>
+    </div>
+
+    <div class="cards pair">
+      <article class="exhibit card" style="--c:var(--clay-600)">
+        <div class="plinth"><div class="screen"><img src="assets/d6-compliance.webp" alt="The first unit of the security awareness course" loading="lazy"></div></div>
+        <div class="placard">
+          <h3>Security awareness course</h3>
+          <p>I split the course into six units of a few minutes, and every unit returns to the material of the earlier ones, which helps people remember it.</p>
+          <a class="pill" href="https://mario.grasslms.online/pipeline/artefacts/compliance-microlearning/unit-1.html" target="_blank" rel="noopener">Play the first unit <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        </div>
+      </article>
+      <article class="exhibit card" style="--c:var(--green-700)">
+        <div class="plinth"><div class="screen"><img src="assets/d4-vishing-call.webp" alt="The screen of the practice phone call" loading="lazy"></div></div>
+        <div class="placard">
+          <h3>A phone call from someone who says he works in IT security</h3>
+          <p>The caller asks the learner for their sign-in code, and the learner chooses what to answer. He pushes harder or softer after each answer, and the call can end in four ways.</p>
+          <a class="pill" href="https://mario.grasslms.online/pipeline/vishing-call/" target="_blank" rel="noopener">Answer the call <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        </div>
+      </article>
+    </div>
+
+  </div>
+</section>
+
+<section id="reworks" class="band">
+  <div class="col">
+    <div class="wall">
+      <h2>How I rework a course</h2>
+      <p>Before I change anything in a course, I check whether its content is still true and look at where learners stop, which questions they answer wrong and what they ask about.</p>
+    </div>
+
+    <div class="exhibit">
+      <table class="tbl">
+        <thead><tr><th scope="col">What I see in a course</th><th scope="col">What I do</th></tr></thead>
+        <tbody>
+          <tr><td>The information is out of date</td><td><p>Together with a subject-matter expert I rewrite the content, and I change the format too when it has aged and the course needs more practice.</p></td></tr>
+          <tr><td>Many learners stop at the same place</td><td><p>I look at that part of the course and then shorten it, split it or move the practice closer to the start.</p></td></tr>
+          <tr><td>A task is too hard or too easy</td><td><p>When completion and the answers to each question show this, I change the case or the practice task.</p></td></tr>
+          <tr><td>Learners ask about the theory</td><td><p>I rewrite the explanation of the part they ask about.</p></td></tr>
+          <tr><td>The numbers and the questions do not explain the problem</td><td><p>I interview several learners to find the cause.</p></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="two gap">
+      <p>At TripleTen I localised more than fifteen B2B courses for Latin America and updated courses on AI and programming together with subject-matter experts.</p>
+      <p>When the company where I worked in corporate L&amp;D moved to a new LMS, I moved every course to it and replaced the old logo with the new one in each course.</p>
+    </div>
+  </div>
+</section>
+
+<section id="analytics">
+  <div class="col">
+    <div class="wall">
+      <h2>How I work with course analytics</h2>
+      <p>I decide what to measure in a course when I design it. For each goal I write down which number shows it, where the number comes from and when I check it.</p>
+    </div>
+
+    <div class="exhibit">
+      <table class="tbl three">
+        <thead><tr><th scope="col">What I measure</th><th scope="col">Where it comes from</th><th scope="col">When I check it</th></tr></thead>
+        <tbody>
+          <tr><td>Whether learners finish the course and what they think of it</td><td data-h="Where it comes from">The LMS and a short survey</td><td data-h="When I check it">During the course and right after it</td></tr>
+          <tr><td>What they learned</td><td data-h="Where it comes from">The answers to each question and the final task</td><td data-h="When I check it">After each module</td></tr>
+          <tr><td>Whether they use it at work</td><td data-h="Where it comes from">Feedback from team leads and a look at the real work</td><td data-h="When I check it">One to three months after the course</td></tr>
+          <tr><td>What changed for the team</td><td data-h="Where it comes from">The number the team lead wanted to change</td><td data-h="When I check it">At the end of the quarter</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="blocks gap">
+      <div class="block">
+        <h3>When I rework a course</h3>
+        <p>After I change a part of a course, I compare the completion and the answers of the next group with those of the earlier groups to see whether the change helped.</p>
+      </div>
+      <div class="block">
+        <h3>When people must use a skill at work</h3>
+        <p>I build the course around a task from the learners' own work. A learner tries the task, discusses what happened, gets the rule and tries again on a new case. After the course the team lead and I look at how people do the same task in real work.</p>
+      </div>
+      <div class="block">
+        <h3>Onboarding and corporate courses</h3>
+        <p>For onboarding I also measure how long a new employee takes to reach the expected level of work. At TripleTen we checked after each corporate course how well people understood the material and how they applied it.</p>
+      </div>
+      <div class="block">
+        <h3>My report to top management</h3>
+        <p>I report to top management in a short presentation, where tables and numbers show what the team did and what changed as a result, and where I add examples of the finished work.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="team" class="band">
+  <div class="col">
+    <div class="wall">
+      <h2>How I lead a team of instructional designers</h2>
+      <p>I built and led a remote team of five instructional designers, and now I lead a remote content team of seven at Algonova.</p>
+    </div>
+
+    <div class="blocks first">
+      <div class="block">
+        <h3>How I hire</h3>
+        <p>When I build a team, I first write down what the team has to produce and which skills this takes, so that HR and I look for the same person. I look inside the company first, because a colleague from another department already knows the product, and several instructional designers of my first team came to me this way. For the other roles I give HR a description of the tasks and the skills that matter most, and HR finds candidates outside the company. I interview each candidate myself and ask them to show their work and explain the decisions behind it, and after the interview HR and I decide whether we go further with the person.</p>
+      </div>
+    </div>
+
+    <div class="exhibit" style="--c:var(--green-700)">
+      <div class="plinth">
+        <div class="week">
+          <div class="day meet"><h3>On Monday we plan the week</h3><p>We meet at the start of the week and agree on the plan, and for each task we say what it is for and what result we expect.</p></div>
+          <div class="day"><h3>From Tuesday to Thursday the instructional designers work on their tasks</h3><p>When someone gets stuck, they tell me and we set up a short meeting to sort it out without waiting for Friday.</p></div>
+          <div class="day meet"><h3>On Friday we sum up the week</h3><p>We meet again and go through what we finished from the plan, what moves to the next week and why.</p></div>
+        </div>
+      </div>
+      <div class="placard">
+        <h3>With a new team</h3>
+        <p>People in a new team often keep quiet when they are stuck, so during the first weeks I add a meeting on Wednesday or ask each person how the work is going.</p>
+      </div>
+    </div>
+
+    <div class="blocks gap">
+      <div class="block">
+        <h3>How I plan deadlines</h3>
+        <p>I plan each task with a margin of time that I keep to myself, so a delay in one task does not move the release. When a deadline has to move, I tell the instructional designer what it took to arrange the move, so that they understand what a moved deadline costs.</p>
+      </div>
+      <div class="block">
+        <h3>How I judge the work</h3>
+        <p>I judge an instructional designer's work first by its quality and then by whether it came on time. By quality I mean that they understand the audience and the goal of the training, choose tasks that will work for these people and can explain why a tool fits in one place and fails in another.</p>
+      </div>
+      <div class="block">
+        <h3>Feedback and peer review</h3>
+        <p>Day to day I leave feedback as comments in the material, where the instructional designer sees which place I mean, and when there is a lot to discuss we meet one to one. At the end of a period I meet each of them to sum up what went well and what they work on next.</p><p>Before a piece of material goes to testing, a second instructional designer checks it against a list of criteria and either returns it with comments or passes it on. I collected these criteria from the testing department and from the leads of each subject area.</p>
+      </div>
+      <div class="block">
+        <h3>When an instructional designer falls behind</h3>
+        <p>When someone falls behind with their tasks, I meet them to find the cause, which is usually the workload or a gap in a skill. We agree on what changes and that they tell me about a problem as soon as it appears, and I check this agreement at our next meetings. I once had to let an instructional designer go, because after such an agreement they kept silent about problems more than three times.</p>
+      </div>
+      <div class="block">
+        <h3>Mentoring and training</h3>
+        <p>I set up a mentoring system for beginner instructional designers and a similar one for teachers, in which an experienced colleague helps each beginner. I train the mentors before they start and give them guides, tips for typical situations and videos, which we keep in an internal learning centre.</p><p>For the teachers I also set up levels, observed their lessons and made the best of them mentors for the new ones. At Algonova I train fifteen people to work with new tools and AI, and they now redo less and make fewer mistakes in their materials.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="tools">
+  <div class="col">
+    <div class="wall">
+      <h2>Tools I use</h2>
+      <p>I work with Claude every day and choose the other tools for the task.</p>
+    </div>
+
+    <div class="exhibit">
+      <table class="tbl list">
+        <thead><tr><th scope="col">Kind of work</th><th scope="col">Tools</th></tr></thead>
+        <tbody>
+          <tr><td>AI and automation</td><td><p>Claude, Claude Code, ChatGPT, Gemini, Midjourney, Zapier, Make, n8n, MCP servers</p></td></tr>
+          <tr><td>3D and animation</td><td><p>Blender, Trellis 2.0, After Effects, web animation in code</p></td></tr>
+          <tr><td>Video, sound and graphics</td><td><p>HeyGen, Synthesia, Premiere Pro, Descript, OBS, Figma, Photoshop, Illustrator</p></td></tr>
+          <tr><td>Course authoring</td><td><p>Articulate 360 (Storyline and Rise), Adobe Captivate, Camtasia, Vyond, SCORM and xAPI</p></td></tr>
+          <tr><td>LMS</td><td><p>Moodle, Sana Learn, LMS 360, GrassLMS</p><p>I install an LMS on a server and set it up from scratch, and I also configure a running LMS from its admin panel.</p></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="sub">What I made with these tools</h3>
+    <div class="tools">
+      <article class="exhibit tool" style="--c:var(--lagoon-600)">
+        <div class="plinth"><div class="screen"><video controls preload="none" poster="assets/onboarding-video.jpg"><source src="assets/onboarding-video.mp4" type="video/mp4"></video></div></div>
+        <div class="placard">
+          <h3>An onboarding video for new employees in Cyprus</h3>
+          <p>I made this three-minute video with Claude Code and Blender, and in it a capybara shows new employees how to set up a CY Login profile, which they need to renew a residence permit online.</p>
+        </div>
+      </article>
+      <article class="exhibit tool" style="--c:var(--sun-400)">
+        <div class="plinth"><div class="screen"><video controls preload="none" poster="assets/aml-explainer.jpg"><source src="assets/aml-explainer.mp4" type="video/mp4"></video></div></div>
+        <div class="placard">
+          <h3>An animated explainer about money laundering</h3>
+          <p>The video explains to new employees of an online gaming company the three stages of money laundering and what to do when they notice one of its signs, and I made it in Claude Code with 2D animation and an AI voice.</p>
+        </div>
+      </article>
+      <article class="exhibit tool" style="--c:var(--green-500)">
+        <div class="plinth"><div class="screen"><img src="assets/d11-line.webp" alt="The practice app with a customer chat" loading="lazy"></div></div>
+        <div class="placard">
+          <h3>An app where support operators practise with an AI</h3>
+          <p>Support operators learn new tone of voice guidelines in this app and then practise with an AI, which plays the customer and reviews their replies.</p><p>You can open the working version in Telegram and practise with the AI yourself.</p>
+          <div class="acts"><a class="pill" href="https://t.me/line_tov_trainer_bot?startapp" target="_blank" rel="noopener">Open in Telegram <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a class="plain" href="https://mario.grasslms.online/pipeline/line/" target="_blank" rel="noopener">Open the demo without the AI</a><a class="plain" href="https://mario.grasslms.online/pipeline/line/with-ai.html" target="_blank" rel="noopener">See the AI's answers</a></div>
+        </div>
+      </article>
+      <article class="exhibit tool" style="--c:var(--green-700)">
+        <div class="plinth"><div class="screen"><img src="assets/grasslms-demo.jpg" alt="The entry page of the GrassLMS demo" loading="lazy"></div></div>
+        <div class="placard">
+          <h3>GrassLMS, an LMS that I built myself</h3>
+          <p>I built GrassLMS for private schools, course providers and tutors, and you can open its demo without signing up and try seven courses as a learner or as a teacher.</p><p>In the corporate L&amp;D department I also chose an LMS for the whole company, for which I compared vendors by features, price and our requirements. We settled on a free system after the security department and the system administrators approved it, and I moved several thousand employees to it.</p>
+          <div class="acts"><a class="pill" href="https://grasslms.online/demo" target="_blank" rel="noopener">Open the demo <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
+        </div>
+      </article>
+      <article class="exhibit tool" style="--c:var(--lagoon-800)">
+        <div class="plinth"><div class="screen"><img src="assets/case-a.jpg" alt="A copy of an email inbox with four messages" loading="lazy"></div></div>
+        <div class="placard">
+          <h3>A SCORM case about a new hire's first inbox</h3>
+          <p>A new hire gets four messages in a copy of the Outlook inbox and decides which of them to report to the security team. I packaged the case as a short SCORM course for an LMS.</p>
+          <div class="acts"><a class="pill" href="https://mario.grasslms.online/pipeline/mini-cases/case-a-phish-or-pass.html" target="_blank" rel="noopener">Open the case <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
+        </div>
+      </article>
+    </div>
+
+    <h3 class="sub">Tools I built for teams</h3>
+    <p class="lede">The instructional designers in my team spent hours on tasks that repeat in every lesson, so I built these tools for them and taught the team to use them. Together the tools cut the time the team needs to produce content by about 60%.</p>
+    <div class="blocks three">
+      <div class="block"><h4>Slide deck generator</h4><p>An instructional designer gives the tool a lesson plan and gets a slide deck in the brand template in minutes, while the same deck used to take several hours. The second version of the tool works in Telegram, where a person sends their notes by text or by voice, approves the slide plan it proposes and gets a draft in Google Slides.</p></div>
+      <div class="block"><h4>Prompt library</h4><p>I wrote a library of prompts for lesson plans, facilitator guides and collaboration boards, and the instructional designers use it every day.</p></div>
+      <div class="block"><h4>Board generator for Miro and FigJam</h4><p>With this generator an instructional designer gets a Miro or FigJam board in the brand style with its elements already arranged.</p></div>
+      <div class="block"><h4>Course publishing in the LMS</h4><p>An instructional designer hands a finished course to an AI agent, which publishes all its modules in the LMS together with the lessons, exercises and quizzes.</p></div>
+      <div class="block"><h4>Review of recorded lessons</h4><p>One AI agent transcribes a recorded lesson, a second analyses the video and a third writes a report with an assessment of the lesson, which the trainers get as feedback.</p></div>
+      <div class="block"><h4>Content audits in the LMS</h4><p>Scripts check the content of many courses in the LMS in one run, and the same scripts record demos of its interface.</p></div>
+    </div>
+    <div class="two after">
+      <div>
+        <p>After the first week of practice with the slide deck generator I saw that the instructional designers copied the code of each deck by hand into a Google script editor. I built an interface for them, and now they only sign in to their Google account.</p>
+      </div>
+      <div class="gen">
+        <div>
+          <h4>At first an instructional designer</h4>
+          <div class="box"><span class="n">1</span><span>gave the tool a lesson plan</span></div>
+          <div class="box"><span class="n">2</span><span>copied the code of the deck and pasted it into a Google script editor</span></div>
+          <div class="box"><span class="n">3</span><span>got the deck in the brand template</span></div>
+        </div>
+        <div>
+          <h4>Now an instructional designer</h4>
+          <div class="box"><span class="n">1</span><span>gives the tool a lesson plan</span></div>
+          <div class="box"><span class="n">2</span><span>signs in to their Google account</span></div>
+          <div class="box"><span class="n">3</span><span>gets the deck in the brand template</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="col">
+    <h2>Contact</h2>
+    <p>I'm based in Antalya, Turkey (UTC+3) and work remotely with European teams.</p>
+    <div class="ways">
+      <a href="mailto:mrbecerraduenias@gmail.com">mrbecerraduenias@gmail.com</a>
+      <a href="https://www.linkedin.com/in/mario-rafael-id-lxd/">LinkedIn</a>
+      <a href="https://mario.grasslms.online/">Portfolio</a>
+      <a href="https://t.me/faintkom">Telegram</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<nav class="plan" aria-label="Sections of the page" id="plan">
+  <a href="#requests">Requests</a>
+  <a href="#courses">Courses</a>
+  <a href="#reworks">Reworks</a>
+  <a href="#analytics">Analytics</a>
+  <a href="#team">Team</a>
+  <a href="#tools">Tools</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<script>
+(function(){
+  // Floor plan: mark the section in view
+  var links=Array.prototype.slice.call(document.querySelectorAll('#plan a')), map={};
+  links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a});
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.isIntersecting){
+          links.forEach(function(a){a.removeAttribute('aria-current')});
+          var a=map[e.target.id]; if(a){a.setAttribute('aria-current','true'); a.scrollIntoView({block:'nearest',inline:'nearest'});}
+        }
+      });
+    },{rootMargin:'-45% 0px -50% 0px'});
+    Array.prototype.forEach.call(document.querySelectorAll('main section[id]'),function(s){io.observe(s)});
+  }
+})();
+</script>
+</body>
+</html>
