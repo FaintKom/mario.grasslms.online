@@ -65,11 +65,13 @@
         (shot ? '<img alt="Screenshot of the simulation on a desktop screen" src="' + new URL(shot, location.href).href + '">' : "") +
         '<div class="do-a">' +
           '<button type="button" class="do-p" data-do="copy">Copy link</button>' +
-          '<a class="do-s" href="' + new URL(back, location.href).href + '">' + backLabel + '</a>' +
+          '<a class="do-s" data-back-label="Back" href="' + new URL(back, location.href).href + '">' + backLabel + '</a>' +
           '<button type="button" class="do-t" data-do="stay">Try it here anyway</button>' +
         "</div>" +
       "</div>";
     document.body.appendChild(box);
+    // back-link.js, where a page loads it, points this link at the page the visitor came from
+    if (window.applyBackLinks) window.applyBackLinks(box);
     document.documentElement.style.overflow = "hidden";
 
     box.addEventListener("click", function (e) {

@@ -268,7 +268,7 @@ if(__exports != exports)module.exports = exports;return module.exports}));
 <body>
 <div class="bar">
   <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="rail" aria-haspopup="true"><span class="ic" aria-hidden="true">&#9776;</span>Steps</button>
-  <a class="bar-home" href="../../../">← Portfolio</a>
+  <a class="bar-home" href="../../../" data-back-label="← Back">← Portfolio</a>
   <a class="bar-home" href="index.html">Course map</a>
   <span class="title"></span>
   <span class="quizscore" id="quizScore" hidden></span>
@@ -425,7 +425,8 @@ function boot() {
     });
     const links = document.createElement('div');
     links.className = 'rail-links';
-    links.innerHTML = `<a href="index.html">← Course map</a><a href="../../../">← Portfolio</a>`;
+    links.innerHTML = `<a href="index.html">← Course map</a><a href="../../../" data-back-label="← Back">← Portfolio</a>`;
+    if (window.applyBackLinks) window.applyBackLinks(links);
     rail.appendChild(links);
   }
 
@@ -572,5 +573,6 @@ else boot();
 })();
 
 </script>
+<script src="../../_shared/back-link.js"></script>
 </body>
 </html>
