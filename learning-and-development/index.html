@@ -116,6 +116,8 @@ section.band{background:var(--ink-50)}
 .params .box{padding:14px 16px}
 .tbl.three td:first-child{width:36%}
 .tbl.three td:nth-child(2){width:32%}
+.tbl.cases td:first-child{width:25%}
+.tbl.cases td:nth-child(2){width:28%}
 .tbl.list td:first-child{width:28%}
 .tools{display:grid;gap:24px}
 .tool{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
@@ -160,7 +162,7 @@ section.band{background:var(--ink-50)}
   .tbl td[data-h]{padding-top:8px}
   .tbl thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:auto}
-  .tbl td:first-child,.tbl.three td:first-child,.tbl.three td:nth-child(2),.tbl.list td:first-child{width:auto}
+  .tbl td:first-child,.tbl.three td:first-child,.tbl.three td:nth-child(2),.tbl.cases td:first-child,.tbl.cases td:nth-child(2),.tbl.list td:first-child{width:auto}
   .tbl td:first-child{padding-bottom:6px}
   .tbl td+td{border-top:0;padding-top:0}
   .tbl tr+tr td:first-child{border-top:2px solid var(--ink-900)}
@@ -292,20 +294,32 @@ section.band{background:var(--ink-50)}
   <div class="col">
     <div class="wall">
       <h2>How I rework a course</h2>
-      <p>Before I change anything in a course, I check whether its content is still true and look at where learners stop, which questions they answer wrong and what they ask about.</p>
+      <p>Before I change a course, I look at the data to find which part does not work and why. I take this data from the LMS, from the learners' questions and survey answers, and from the team leads, who see people's work after the course.</p>
     </div>
 
     <div class="exhibit">
-      <table class="tbl">
-        <thead><tr><th scope="col">What I see in a course</th><th scope="col">What I do</th></tr></thead>
+      <table class="tbl three cases">
+        <thead><tr><th scope="col">What I see in a course</th><th scope="col">The data I rely on</th><th scope="col">What I do</th></tr></thead>
         <tbody>
-          <tr><td>The information is out of date</td><td><p>Together with a subject-matter expert I rewrite the content, and I change the format too when it has aged and the course needs more practice.</p></td></tr>
-          <tr><td>Many learners stop at the same place</td><td><p>I look at that part of the course and then shorten it, split it or move the practice closer to the start.</p></td></tr>
-          <tr><td>A task is too hard or too easy</td><td><p>When completion and the answers to each question show this, I change the case or the practice task.</p></td></tr>
-          <tr><td>Learners ask about the theory</td><td><p>I rewrite the explanation of the part they ask about.</p></td></tr>
-          <tr><td>The numbers and the questions do not explain the problem</td><td><p>I interview several learners to find the cause.</p></td></tr>
+          <tr><td>The information is out of date</td><td data-h="The data I rely on">A review of the course by a subject-matter expert, who compares it with the current law, product or process</td><td data-h="What I do">Together with the expert I rewrite the parts that are no longer true. If many parts are out of date, we redo the whole course, and I also change its format when learners need more practice.</td></tr>
+          <tr><td>Many learners stop at the same place</td><td data-h="The data I rely on">The LMS data on the last lesson each learner opened and the time they spent on it</td><td data-h="What I do">I go through that lesson as a learner to find what stops people there. I shorten or split the lesson if it is long, and I move the practice closer to the start if learners read a lot of theory before the first task.</td></tr>
+          <tr><td>A task is too hard or too easy</td><td data-h="The data I rely on">The share of correct answers to each question, the wrong answer learners choose most often and the level the instructional designer planned for the task</td><td data-h="What I do">For a task that few learners solve, I check whether the course taught what it asks for, and I add an example with the solution before it or rewrite the task. I replace a task that almost everyone solves on the first try with a case from the learners' work, where they have to make the decision themselves.</td></tr>
+          <tr><td>Learners ask about the theory</td><td data-h="The data I rely on">The questions learners send to trainers and support and their comments in the survey, which I group by lesson</td><td data-h="What I do">I rewrite the explanation of the part they ask about and add an example from the learners' own work, because their questions show me where the explanation loses them.</td></tr>
+          <tr><td>People finish the course and do not use the skill at work</td><td data-h="The data I rely on">Feedback from team leads and a look at people's real work one to three months after the course</td><td data-h="What I do">The team lead and I find out what stops people. Often the practice in the course differs from the real task, and then I rebuild it around that task. If people have no time or no tool for the task at work, I tell the team lead, because a course cannot change that.</td></tr>
+          <tr><td>The numbers and the questions do not explain the problem</td><td data-h="The data I rely on">Interviews with several learners, among them those who did not finish</td><td data-h="What I do">I ask each of them where they got stuck and what they expected at that point, and I change the course only after several learners name the same cause.</td></tr>
         </tbody>
       </table>
+    </div>
+
+    <div class="blocks gap">
+      <div class="block">
+        <h3>How much I change</h3>
+        <p>I make the smallest change that removes the cause, because a small change reaches learners sooner and I can see its effect in the numbers.</p>
+      </div>
+      <div class="block">
+        <h3>How I check the change</h3>
+        <p>I release the changed part to the next group and compare its completion and answers with those of the earlier groups. If the numbers stay the same, the cause was a different one, and I go back to the data.</p>
+      </div>
     </div>
 
     <div class="two gap">
@@ -334,11 +348,7 @@ section.band{background:var(--ink-50)}
       </table>
     </div>
 
-    <div class="blocks gap">
-      <div class="block">
-        <h3>When I rework a course</h3>
-        <p>After I change a part of a course, I compare the completion and the answers of the next group with those of the earlier groups to see whether the change helped.</p>
-      </div>
+    <div class="blocks three gap">
       <div class="block">
         <h3>When people must use a skill at work</h3>
         <p>I build the course around a task from the learners' own work. A learner tries the task, discusses what happened, gets the rule and tries again on a new case. After the course the team lead and I look at how people do the same task in real work.</p>
