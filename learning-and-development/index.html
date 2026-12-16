@@ -106,6 +106,22 @@ section.band{background:var(--ink-50)}
 .block h4{margin-bottom:10px}
 .lede{max-width:78ch;margin:0 0 28px}
 .two.after{margin-top:44px}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:44px 40px}
+.gallery figure{margin:0}
+.gallery h4{font-size:20px;margin:18px 0 8px}
+.shot{display:block;border:3px solid var(--ink-900);border-radius:6px;overflow:hidden;box-shadow:0 18px 40px -26px rgba(13,21,13,.45);transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
+.shot:hover{transform:translateY(-4px);box-shadow:0 28px 46px -26px rgba(13,21,13,.6)}
+.shot img{display:block;width:100%;height:auto}
+.viewer{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:var(--ink-900);color:var(--paper)}
+.viewer[open]{display:grid;grid-template-rows:auto minmax(0,1fr)}
+.viewer::backdrop{background:var(--ink-900)}
+.vbar{display:flex;align-items:center;gap:10px;padding:12px var(--gutter)}
+.vbar h4{margin-right:auto}
+.vbar button{width:44px;height:44px;display:grid;place-items:center;background:none;color:inherit;border:2px solid var(--ink-500);border-radius:999px;cursor:pointer;flex:none}
+.vbar button:hover{background:var(--sun-400);border-color:var(--sun-400);color:var(--ink-900)}
+.vbar svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.vbox{overflow:auto;display:grid;padding:0 var(--gutter) 20px}
+.vbox img{margin:auto;display:block;max-width:100%;max-height:calc(100dvh - 92px);border-radius:6px}
 .blocks.first p{max-width:78ch}
 
 .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:32px 0 24px}
@@ -146,7 +162,7 @@ section.band{background:var(--ink-50)}
 .plan a[aria-current="true"]{background:var(--sun-400)}
 
 @media (max-width:1000px){
-  .wall,.two,.tool,.blocks,.blocks.three,.cards,.cards.pair{grid-template-columns:1fr}
+  .gallery,.wall,.two,.tool,.blocks,.blocks.three,.cards,.cards.pair{grid-template-columns:1fr}
   .params,.facts{grid-template-columns:1fr 1fr}
   .wall{align-items:start;gap:16px}
   .tool .placard{border-left:0;border-top:3px solid var(--ink-900)}
@@ -154,6 +170,7 @@ section.band{background:var(--ink-50)}
   .flow .arrow{transform:rotate(90deg);justify-self:center}
 }
 @media (max-width:760px){
+  .vbox img{max-width:none;max-height:none;width:960px;margin:auto 0}
   body{font-size:16px}
   .top nav a:first-child{display:none}
   .step{grid-template-columns:48px minmax(0,1fr)}
@@ -499,13 +516,32 @@ section.band{background:var(--ink-50)}
 
     <h3 class="sub">Tools I built for teams</h3>
     <p class="lede">The instructional designers in my team spent hours on tasks that repeat in every lesson, so I built these tools for them and taught the team to use them. Together the tools cut the time the team needs to produce content by about 60%.</p>
-    <div class="blocks three">
-      <div class="block"><h4>Slide deck generator</h4><p>An instructional designer gives the tool a lesson plan and gets a slide deck in the brand template in minutes, while the same deck used to take several hours. The second version of the tool works in Telegram, where a person sends their notes by text or by voice, approves the slide plan it proposes and gets a draft in Google Slides.</p></div>
-      <div class="block"><h4>Prompt library</h4><p>I wrote a library of prompts for lesson plans, facilitator guides and collaboration boards, and the instructional designers use it every day.</p></div>
-      <div class="block"><h4>Board generator for Miro and FigJam</h4><p>With this generator an instructional designer gets a Miro or FigJam board in the brand style with its elements already arranged.</p></div>
-      <div class="block"><h4>Course publishing in the LMS</h4><p>An instructional designer hands a finished course to an AI agent, which publishes all its modules in the LMS together with the lessons, exercises and quizzes.</p></div>
-      <div class="block"><h4>Review of recorded lessons</h4><p>One AI agent transcribes a recorded lesson, a second analyses the video and a third writes a report with an assessment of the lesson, which the trainers get as feedback.</p></div>
-      <div class="block"><h4>Content audits in the LMS</h4><p>Scripts check the content of many courses in the LMS in one run, and the same scripts record demos of its interface.</p></div>
+    <p class="lede">I made the screens below for this page to show what each tool does, and the courses and lessons on them are examples. Click a screen when you want to read it in full size.</p>
+    <div class="gallery" id="gallery">
+      <figure>
+        <a class="shot" href="assets/tool-slide-deck-generator.webp" aria-label="Open the screen of the tool: Slide deck generator"><img src="assets/tool-slide-deck-generator.webp" srcset="assets/tool-slide-deck-generator-s.webp 1080w, assets/tool-slide-deck-generator.webp 1920w" sizes="(max-width:1000px) 92vw, 530px" width="1920" height="1200" alt="A lesson plan on the left and the slides made from each part of it on the right" loading="lazy"></a>
+        <figcaption><h4>Slide deck generator</h4><p>An instructional designer gives the tool a lesson plan and gets a slide deck in the brand template in minutes, while the same deck used to take several hours. The second version of the tool works in Telegram, where a person sends their notes by text or by voice, approves the slide plan it proposes and gets a draft in Google Slides.</p></figcaption>
+      </figure>
+      <figure>
+        <a class="shot" href="assets/tool-prompt-library.webp" aria-label="Open the screen of the tool: Prompt library"><img src="assets/tool-prompt-library.webp" srcset="assets/tool-prompt-library-s.webp 1080w, assets/tool-prompt-library.webp 1920w" sizes="(max-width:1000px) 92vw, 530px" width="1920" height="1200" alt="A list of prompts and one open prompt for planning a workshop" loading="lazy"></a>
+        <figcaption><h4>Prompt library</h4><p>I wrote a library of prompts for lesson plans, facilitator guides and collaboration boards, and the instructional designers use it every day.</p></figcaption>
+      </figure>
+      <figure>
+        <a class="shot" href="assets/tool-board-generator.webp" aria-label="Open the screen of the tool: Board generator for Miro and FigJam"><img src="assets/tool-board-generator.webp" srcset="assets/tool-board-generator-s.webp 1080w, assets/tool-board-generator.webp 1920w" sizes="(max-width:1000px) 92vw, 530px" width="1920" height="1200" alt="Settings of a board on the left and a finished board for four groups on the right" loading="lazy"></a>
+        <figcaption><h4>Board generator for Miro and FigJam</h4><p>With this generator an instructional designer gets a Miro or FigJam board in the brand style with its elements already arranged.</p></figcaption>
+      </figure>
+      <figure>
+        <a class="shot" href="assets/tool-course-publishing.webp" aria-label="Open the screen of the tool: Course publishing in the LMS"><img src="assets/tool-course-publishing.webp" srcset="assets/tool-course-publishing-s.webp 1080w, assets/tool-course-publishing.webp 1920w" sizes="(max-width:1000px) 92vw, 530px" width="1920" height="1200" alt="A chat with the agent and a list of six modules, three of which are already in the LMS" loading="lazy"></a>
+        <figcaption><h4>Course publishing in the LMS</h4><p>An instructional designer hands a finished course to an AI agent, which publishes all its modules in the LMS together with the lessons, exercises and quizzes.</p></figcaption>
+      </figure>
+      <figure>
+        <a class="shot" href="assets/tool-lesson-review.webp" aria-label="Open the screen of the tool: Review of recorded lessons"><img src="assets/tool-lesson-review.webp" srcset="assets/tool-lesson-review-s.webp 1080w, assets/tool-lesson-review.webp 1920w" sizes="(max-width:1000px) 92vw, 530px" width="1920" height="1200" alt="A recorded workshop with a timeline and written feedback for the trainer" loading="lazy"></a>
+        <figcaption><h4>Review of recorded lessons</h4><p>One AI agent transcribes a recorded lesson, a second analyses the video and a third writes a report with an assessment of the lesson, which the trainers get as feedback.</p></figcaption>
+      </figure>
+      <figure>
+        <a class="shot" href="assets/tool-content-audit.webp" aria-label="Open the screen of the tool: Content audits in the LMS"><img src="assets/tool-content-audit.webp" srcset="assets/tool-content-audit-s.webp 1080w, assets/tool-content-audit.webp 1920w" sizes="(max-width:1000px) 92vw, 530px" width="1920" height="1200" alt="A table of twelve courses that shows how many problems of each kind the scripts found" loading="lazy"></a>
+        <figcaption><h4>Content audits in the LMS</h4><p>Scripts check the content of many courses in the LMS in one run, and the same scripts record demos of its interface.</p></figcaption>
+      </figure>
     </div>
     <div class="two after">
       <div>
@@ -581,6 +617,16 @@ section.band{background:var(--ink-50)}
 
 </main>
 
+<dialog class="viewer" id="viewer" aria-labelledby="vname">
+  <div class="vbar">
+    <h4 id="vname"></h4>
+    <button type="button" data-go="-1" aria-label="Previous screen"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button type="button" data-go="1" aria-label="Next screen"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button type="button" data-go="0" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="vbox"><img id="vimg" alt=""></div>
+</dialog>
+
 <nav class="plan" aria-label="Sections of the page" id="plan">
   <a href="#requests">Requests</a>
   <a href="#courses">Courses</a>
@@ -608,6 +654,33 @@ section.band{background:var(--ink-50)}
     },{rootMargin:'-45% 0px -50% 0px'});
     Array.prototype.forEach.call(document.querySelectorAll('main section[id]'),function(s){io.observe(s)});
   }
+})();
+</script>
+<script>
+(function(){
+  // Gallery: open a screen in full size, move with the buttons or the arrow keys
+  var d=document.getElementById('viewer'), img=document.getElementById('vimg'), name=document.getElementById('vname');
+  var shots=Array.prototype.slice.call(document.querySelectorAll('#gallery .shot')), i=0;
+  if(!d||!d.showModal) return;
+  function show(n){
+    i=(n+shots.length)%shots.length;
+    img.src=shots[i].href; img.alt=shots[i].querySelector('img').alt;
+    name.textContent=shots[i].parentNode.querySelector('h4').textContent;
+    img.parentNode.scrollTo(0,0);
+  }
+  shots.forEach(function(a,n){a.addEventListener('click',function(e){
+    if(e.ctrlKey||e.metaKey||e.shiftKey) return;
+    e.preventDefault(); show(n); d.showModal(); document.documentElement.style.overflow='hidden';
+  })});
+  d.addEventListener('click',function(e){
+    var b=e.target.closest('button');
+    if(b){var g=+b.getAttribute('data-go'); g?show(i+g):d.close();}
+    else if(e.target!==img) d.close();
+  });
+  d.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight') show(i+1); else if(e.key==='ArrowLeft') show(i-1);
+  });
+  d.addEventListener('close',function(){document.documentElement.style.overflow=''; shots[i].focus();});
 })();
 </script>
 </body>
