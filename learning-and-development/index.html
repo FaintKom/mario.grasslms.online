@@ -104,24 +104,11 @@ section.band{background:var(--ink-50)}
 .blocks.first{grid-template-columns:1fr;margin-bottom:36px}
 .block h4{margin-bottom:10px}
 .lede{max-width:78ch;margin:0 0 28px}
-.tiles{display:grid;gap:64px;margin-top:36px}
-.tiles figure{margin:0}
-.tiles h4{font-size:20px;margin:0 0 8px}
-.tiles figcaption p{margin:0}
-.tiles figcaption p+p{margin-top:10px}
-.tiles .acts{margin-top:16px}
-#works{margin-top:0}
-#works .shot img,#works .shot video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:top;background:#000}
-.gallery{display:grid;grid-template-columns:1fr 1fr;gap:44px 40px}
-.gallery figcaption{padding-top:18px}
-.wide{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:36px;align-items:end}
-.wide.flip{grid-template-columns:minmax(0,1fr) minmax(0,1.9fr)}
-.wide.flip .shot{order:2}
-.tiles .wide h4{font-size:clamp(24px,2.2vw,30px);margin-bottom:12px}
-.two.story{margin-top:-20px}
-.shot{display:block;border:3px solid var(--ink-900);border-radius:6px;overflow:hidden;box-shadow:0 18px 40px -26px rgba(13,21,13,.45);transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
-a.shot:hover{transform:translateY(-4px);box-shadow:0 28px 46px -26px rgba(13,21,13,.6)}
-.shot img{display:block;width:100%;height:auto}
+.two.after{margin-top:44px}
+.shot{display:block;height:100%}
+.shot img{transition:transform .35s var(--ease)}
+.shot:hover img{transform:scale(1.03)}
+.shot:focus-visible{outline-offset:-5px}
 .viewer{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:var(--ink-900);color:var(--paper)}
 .viewer[open]{display:grid;grid-template-rows:auto minmax(0,1fr)}
 .viewer::backdrop{background:var(--ink-900)}
@@ -148,6 +135,12 @@ a.shot:hover{transform:translateY(-4px);box-shadow:0 28px 46px -26px rgba(13,21,
 .tbl.cases td:first-child{width:25%}
 .tbl.cases td:nth-child(2){width:28%}
 .tbl.list td:first-child{width:28%}
+.tools{display:grid;gap:24px}
+.tool{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+.tool .plinth{display:grid;align-content:center}
+.tool .screen:has(video){aspect-ratio:16/9}
+.tool .placard{border-top:0;border-left:3px solid var(--ink-900);display:grid;align-content:start;gap:12px}
+.tool .placard h3,.tool .placard h4,.tool .placard p{margin:0}
 
 .gen{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .gen>div{display:grid;gap:10px;align-content:start}
@@ -167,11 +160,10 @@ a.shot:hover{transform:translateY(-4px);box-shadow:0 28px 46px -26px rgba(13,21,
 .plan a[aria-current="true"]{background:var(--sun-400)}
 
 @media (max-width:1000px){
-  .gallery,.wide,.wide.flip,.wall,.two,.blocks,.cards,.cards.pair{grid-template-columns:1fr}
+  .wall,.two,.tool,.blocks,.cards,.cards.pair{grid-template-columns:1fr}
   .params,.facts{grid-template-columns:1fr 1fr}
   .wall{align-items:start;gap:16px}
-  .wide{gap:18px}
-  .wide.flip .shot{order:0}
+  .tool .placard{border-left:0;border-top:3px solid var(--ink-900)}
   .flow{grid-template-columns:1fr}
   .flow .arrow{transform:rotate(90deg);justify-self:center}
 }
@@ -479,85 +471,110 @@ a.shot:hover{transform:translateY(-4px);box-shadow:0 28px 46px -26px rgba(13,21,
     </div>
 
     <h3 class="sub">What I made with these tools</h3>
-    <div id="works" class="tiles">
-      <figure class="wide">
-        <div class="shot"><video controls preload="none" poster="assets/onboarding-video.jpg"><source src="assets/onboarding-video.mp4" type="video/mp4"></video></div>
-        <figcaption><h4>An onboarding video for new employees in Cyprus</h4><p>I made this three-minute video with Claude Code and Blender, and in it a capybara shows new employees how to set up a CY Login profile, which they need to renew a residence permit online.</p></figcaption>
-      </figure>
-      <div class="gallery">
-      <figure>
-        <div class="shot"><video controls preload="none" poster="assets/aml-explainer.jpg"><source src="assets/aml-explainer.mp4" type="video/mp4"></video></div>
-        <figcaption><h4>An animated explainer about money laundering</h4><p>The video explains to new employees the three stages of money laundering and what to do when they notice one of its signs, and I made it in Claude Code with 2D animation and an AI voice.</p></figcaption>
-      </figure>
-      <figure>
-        <a class="shot" href="https://t.me/line_tov_trainer_bot?startapp" target="_blank" rel="noopener" aria-label="Open in Telegram: An app where support operators practise with an AI"><img src="assets/d11-line.webp" alt="The practice app with a customer chat" loading="lazy"></a>
-        <figcaption><h4>An app where support operators practise with an AI</h4><p>Support operators learn new tone of voice guidelines in this app and then practise with an AI, which plays the customer and reviews their replies.</p><p>You can open the working version in Telegram and practise with the AI yourself.</p>
-          <div class="acts"><a class="pill" href="https://t.me/line_tov_trainer_bot?startapp" target="_blank" rel="noopener">Open in Telegram <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a class="plain" href="https://mario.grasslms.online/pipeline/line/">Open the demo without the AI</a><a class="plain" href="https://mario.grasslms.online/pipeline/line/with-ai.html">See the AI's answers</a></div></figcaption>
-      </figure>
-      </div>
-      <div class="gallery">
-      <figure>
-        <a class="shot" href="https://grasslms.online/demo" target="_blank" rel="noopener" aria-label="Open the demo: GrassLMS, an LMS that I built myself"><img src="assets/grasslms-demo.jpg" alt="The entry page of the GrassLMS demo" loading="lazy"></a>
-        <figcaption><h4>GrassLMS, an LMS that I built myself</h4><p>I built GrassLMS for private schools, course providers and tutors, and you can open its demo without signing up and try seven courses as a learner or as a teacher.</p>
-          <div class="acts"><a class="pill" href="https://grasslms.online/demo" target="_blank" rel="noopener">Open the demo <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div></figcaption>
-      </figure>
-      <figure>
-        <a class="shot" href="https://mario.grasslms.online/pipeline/mini-cases/case-a-phish-or-pass.html" aria-label="Open the case: A SCORM case about a new employee's first inbox"><img src="assets/case-a.jpg" alt="A copy of an email inbox with four messages" loading="lazy"></a>
-        <figcaption><h4>A SCORM case about a new employee's first inbox</h4><p>A new employee gets four messages in a copy of the Outlook inbox and decides which of them to report to the security team. I packaged the case as a short SCORM course for an LMS.</p>
-          <div class="acts"><a class="pill" href="https://mario.grasslms.online/pipeline/mini-cases/case-a-phish-or-pass.html">Open the case <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div></figcaption>
-      </figure>
-      </div>
+    <div class="tools">
+      <article class="exhibit tool" style="--c:var(--lagoon-600)">
+        <div class="plinth"><div class="screen"><video controls preload="none" poster="assets/onboarding-video.jpg"><source src="assets/onboarding-video.mp4" type="video/mp4"></video></div></div>
+        <div class="placard">
+          <h3>An onboarding video for new employees in Cyprus</h3>
+          <p>I made this three-minute video with Claude Code and Blender, and in it a capybara shows new employees how to set up a CY Login profile, which they need to renew a residence permit online.</p>
+        </div>
+      </article>
+      <article class="exhibit tool" style="--c:var(--sun-400)">
+        <div class="plinth"><div class="screen"><video controls preload="none" poster="assets/aml-explainer.jpg"><source src="assets/aml-explainer.mp4" type="video/mp4"></video></div></div>
+        <div class="placard">
+          <h3>An animated explainer about money laundering</h3>
+          <p>The video explains to new employees the three stages of money laundering and what to do when they notice one of its signs, and I made it in Claude Code with 2D animation and an AI voice.</p>
+        </div>
+      </article>
+      <article class="exhibit tool" style="--c:var(--green-500)">
+        <div class="plinth"><div class="screen"><img src="assets/d11-line.webp" alt="The practice app with a customer chat" loading="lazy"></div></div>
+        <div class="placard">
+          <h3>An app where support operators practise with an AI</h3>
+          <p>Support operators learn new tone of voice guidelines in this app and then practise with an AI, which plays the customer and reviews their replies.</p><p>You can open the working version in Telegram and practise with the AI yourself.</p>
+          <div class="acts"><a class="pill" href="https://t.me/line_tov_trainer_bot?startapp" target="_blank" rel="noopener">Open in Telegram <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a class="plain" href="https://mario.grasslms.online/pipeline/line/">Open the demo without the AI</a><a class="plain" href="https://mario.grasslms.online/pipeline/line/with-ai.html">See the AI's answers</a></div>
+        </div>
+      </article>
+      <article class="exhibit tool" style="--c:var(--green-700)">
+        <div class="plinth"><div class="screen"><img src="assets/grasslms-demo.jpg" alt="The entry page of the GrassLMS demo" loading="lazy"></div></div>
+        <div class="placard">
+          <h3>GrassLMS, an LMS that I built myself</h3>
+          <p>I built GrassLMS for private schools, course providers and tutors, and you can open its demo without signing up and try seven courses as a learner or as a teacher.</p>
+          <div class="acts"><a class="pill" href="https://grasslms.online/demo" target="_blank" rel="noopener">Open the demo <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
+        </div>
+      </article>
+      <article class="exhibit tool" style="--c:var(--lagoon-800)">
+        <div class="plinth"><div class="screen"><img src="assets/case-a.jpg" alt="A copy of an email inbox with four messages" loading="lazy"></div></div>
+        <div class="placard">
+          <h3>A SCORM case about a new employee's first inbox</h3>
+          <p>A new employee gets four messages in a copy of the Outlook inbox and decides which of them to report to the security team. I packaged the case as a short SCORM course for an LMS.</p>
+          <div class="acts"><a class="pill" href="https://mario.grasslms.online/pipeline/mini-cases/case-a-phish-or-pass.html">Open the case <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
+        </div>
+      </article>
     </div>
 
     <h3 class="sub">Tools I built for teams</h3>
     <p class="lede">The instructional designers in my team spent hours on tasks that repeat in every lesson, so I built these tools for them and taught the team to use them. Together the tools cut the time the team needs to produce content by about 60%.</p>
-    <div id="gallery" class="tiles">
-      <figure class="wide">
-        <a class="shot" href="assets/tool-slide-deck-generator.webp?v=2" aria-label="Open the screen of the tool: Slide deck generator"><img src="assets/tool-slide-deck-generator.webp?v=2" srcset="assets/tool-slide-deck-generator-s.webp?v=2 1080w, assets/tool-slide-deck-generator.webp?v=2 1920w" sizes="(max-width:1000px) 92vw, 700px" width="1920" height="1200" alt="A lesson plan on the left, and one slide from it with the whole deck below on the right" loading="lazy"></a>
-        <figcaption><h4>Slide deck generator</h4><p>An instructional designer gives the tool a lesson plan and gets a slide deck in the brand template in minutes, while the same deck used to take several hours. The second version of the tool works in Telegram, where a person sends their notes by text or by voice, approves the slide plan it proposes and gets a draft in Google Slides.</p></figcaption>
-      </figure>
-      <div class="two story">
+    <div class="tools" id="gallery">
+      <article class="exhibit tool" style="--c:var(--green-800)">
+        <div class="plinth"><div class="screen"><a class="shot" href="assets/tool-slide-deck-generator.webp?v=2" aria-label="Open the screen of the tool: Slide deck generator"><img src="assets/tool-slide-deck-generator.webp?v=2" srcset="assets/tool-slide-deck-generator-s.webp?v=2 1080w, assets/tool-slide-deck-generator.webp?v=2 1920w" sizes="(max-width:1000px) 86vw, 460px" width="1920" height="1200" alt="A lesson plan on the left, and one slide from it with the whole deck below on the right" loading="lazy"></a></div></div>
+        <div class="placard">
+          <h3>Slide deck generator</h3>
+          <p>An instructional designer gives the tool a lesson plan and gets a slide deck in the brand template in minutes, while the same deck used to take several hours. The second version of the tool works in Telegram, where a person sends their notes by text or by voice, approves the slide plan it proposes and gets a draft in Google Slides.</p>
+        </div>
+      </article>
+      <article class="exhibit tool" style="--c:var(--clay-600)">
+        <div class="plinth"><div class="screen"><a class="shot" href="assets/tool-prompt-library.webp?v=2" aria-label="Open the screen of the tool: Prompt library"><img src="assets/tool-prompt-library.webp?v=2" srcset="assets/tool-prompt-library-s.webp?v=2 1080w, assets/tool-prompt-library.webp?v=2 1920w" sizes="(max-width:1000px) 86vw, 460px" width="1920" height="1200" alt="A list of prompts and one open prompt for planning a workshop, with the plan it gives below" loading="lazy"></a></div></div>
+        <div class="placard">
+          <h3>Prompt library</h3>
+          <p>I wrote a library of prompts for lesson plans, facilitator guides and collaboration boards, and the instructional designers use it every day.</p>
+        </div>
+      </article>
+      <article class="exhibit tool" style="--c:var(--lagoon-600)">
+        <div class="plinth"><div class="screen"><a class="shot" href="assets/tool-board-generator.webp?v=2" aria-label="Open the screen of the tool: Board generator for Miro and FigJam"><img src="assets/tool-board-generator.webp?v=2" srcset="assets/tool-board-generator-s.webp?v=2 1080w, assets/tool-board-generator.webp?v=2 1920w" sizes="(max-width:1000px) 86vw, 460px" width="1920" height="1200" alt="Settings of a board on the left and a finished board for three groups on the right" loading="lazy"></a></div></div>
+        <div class="placard">
+          <h3>Board generator for Miro and FigJam</h3>
+          <p>With this generator an instructional designer gets a Miro or FigJam board in the brand style with its elements already arranged.</p>
+        </div>
+      </article>
+      <article class="exhibit tool" style="--c:var(--sun-400)">
+        <div class="plinth"><div class="screen"><a class="shot" href="assets/tool-course-publishing.webp?v=2" aria-label="Open the screen of the tool: Course publishing in the LMS"><img src="assets/tool-course-publishing.webp?v=2" srcset="assets/tool-course-publishing-s.webp?v=2 1080w, assets/tool-course-publishing.webp?v=2 1920w" sizes="(max-width:1000px) 86vw, 460px" width="1920" height="1200" alt="A request to the agent and six modules of a course, where the agent is adding an exercise to the fourth one" loading="lazy"></a></div></div>
+        <div class="placard">
+          <h3>Course publishing in the LMS</h3>
+          <p>An instructional designer hands a finished course to an AI agent, which publishes all its modules in the LMS together with the lessons, exercises and quizzes.</p>
+        </div>
+      </article>
+      <article class="exhibit tool" style="--c:var(--green-500)">
+        <div class="plinth"><div class="screen"><a class="shot" href="assets/tool-lesson-review.webp?v=2" aria-label="Open the screen of the tool: Review of recorded lessons"><img src="assets/tool-lesson-review.webp?v=2" srcset="assets/tool-lesson-review-s.webp?v=2 1080w, assets/tool-lesson-review.webp?v=2 1920w" sizes="(max-width:1000px) 86vw, 460px" width="1920" height="1200" alt="A recorded workshop, one piece of feedback for the trainer and a timeline of who speaks when" loading="lazy"></a></div></div>
+        <div class="placard">
+          <h3>Review of recorded lessons</h3>
+          <p>One AI agent transcribes a recorded lesson, a second analyses the video and a third writes a report with an assessment of the lesson, which the trainers get as feedback.</p>
+        </div>
+      </article>
+      <article class="exhibit tool" style="--c:var(--lagoon-800)">
+        <div class="plinth"><div class="screen"><a class="shot" href="assets/tool-content-audit.webp?v=2" aria-label="Open the screen of the tool: Content audits in the LMS"><img src="assets/tool-content-audit.webp?v=2" srcset="assets/tool-content-audit-s.webp?v=2 1080w, assets/tool-content-audit.webp?v=2 1920w" sizes="(max-width:1000px) 86vw, 460px" width="1920" height="1200" alt="A table of twelve courses with the number of problems in each, and a course page with an old logo circled in red" loading="lazy"></a></div></div>
+        <div class="placard">
+          <h3>Content audits in the LMS</h3>
+          <p>Scripts check the content of many courses in the LMS in one run, and the same scripts record demos of its interface.</p>
+        </div>
+      </article>
+    </div>
+    <div class="two after">
+      <div>
+        <p>I introduced the slide deck generator with a workshop and a step-by-step guide, then the team used it for a week on real lessons, and after that we went through what got in the way. In that review I saw that the instructional designers copied the code of each deck by hand into a Google script editor. I built an interface for them, and now they only sign in to their Google account.</p>
+      </div>
+      <div class="gen">
         <div>
-          <p>I introduced the slide deck generator with a workshop and a step-by-step guide, then the team used it for a week on real lessons, and after that we went through what got in the way. In that review I saw that the instructional designers copied the code of each deck by hand into a Google script editor. I built an interface for them, and now they only sign in to their Google account.</p>
+          <h4>At first an instructional designer</h4>
+          <div class="box"><span class="n">1</span><span>gave the tool a lesson plan</span></div>
+          <div class="box"><span class="n">2</span><span>copied the code of the deck and pasted it into a Google script editor</span></div>
+          <div class="box"><span class="n">3</span><span>got the deck in the brand template</span></div>
         </div>
-        <div class="gen">
-          <div>
-            <h4>At first an instructional designer</h4>
-            <div class="box"><span class="n">1</span><span>gave the tool a lesson plan</span></div>
-            <div class="box"><span class="n">2</span><span>copied the code of the deck and pasted it into a Google script editor</span></div>
-            <div class="box"><span class="n">3</span><span>got the deck in the brand template</span></div>
-          </div>
-          <div>
-            <h4>Now an instructional designer</h4>
-            <div class="box"><span class="n">1</span><span>gives the tool a lesson plan</span></div>
-            <div class="box"><span class="n">2</span><span>signs in to their Google account</span></div>
-            <div class="box"><span class="n">3</span><span>gets the deck in the brand template</span></div>
-          </div>
+        <div>
+          <h4>Now an instructional designer</h4>
+          <div class="box"><span class="n">1</span><span>gives the tool a lesson plan</span></div>
+          <div class="box"><span class="n">2</span><span>signs in to their Google account</span></div>
+          <div class="box"><span class="n">3</span><span>gets the deck in the brand template</span></div>
         </div>
-      </div>
-      <div class="gallery">
-      <figure>
-        <a class="shot" href="assets/tool-prompt-library.webp?v=2" aria-label="Open the screen of the tool: Prompt library"><img src="assets/tool-prompt-library.webp?v=2" srcset="assets/tool-prompt-library-s.webp?v=2 1080w, assets/tool-prompt-library.webp?v=2 1920w" sizes="(max-width:1000px) 92vw, 530px" width="1920" height="1200" alt="A list of prompts and one open prompt for planning a workshop, with the plan it gives below" loading="lazy"></a>
-        <figcaption><h4>Prompt library</h4><p>I wrote a library of prompts for lesson plans, facilitator guides and collaboration boards, and the instructional designers use it every day.</p></figcaption>
-      </figure>
-      <figure>
-        <a class="shot" href="assets/tool-board-generator.webp?v=2" aria-label="Open the screen of the tool: Board generator for Miro and FigJam"><img src="assets/tool-board-generator.webp?v=2" srcset="assets/tool-board-generator-s.webp?v=2 1080w, assets/tool-board-generator.webp?v=2 1920w" sizes="(max-width:1000px) 92vw, 530px" width="1920" height="1200" alt="Settings of a board on the left and a finished board for three groups on the right" loading="lazy"></a>
-        <figcaption><h4>Board generator for Miro and FigJam</h4><p>With this generator an instructional designer gets a Miro or FigJam board in the brand style with its elements already arranged.</p></figcaption>
-      </figure>
-      </div>
-      <figure class="wide flip">
-        <a class="shot" href="assets/tool-course-publishing.webp?v=2" aria-label="Open the screen of the tool: Course publishing in the LMS"><img src="assets/tool-course-publishing.webp?v=2" srcset="assets/tool-course-publishing-s.webp?v=2 1080w, assets/tool-course-publishing.webp?v=2 1920w" sizes="(max-width:1000px) 92vw, 700px" width="1920" height="1200" alt="A request to the agent and six modules of a course, where the agent is adding an exercise to the fourth one" loading="lazy"></a>
-        <figcaption><h4>Course publishing in the LMS</h4><p>An instructional designer hands a finished course to an AI agent, which publishes all its modules in the LMS together with the lessons, exercises and quizzes.</p></figcaption>
-      </figure>
-      <div class="gallery">
-      <figure>
-        <a class="shot" href="assets/tool-lesson-review.webp?v=2" aria-label="Open the screen of the tool: Review of recorded lessons"><img src="assets/tool-lesson-review.webp?v=2" srcset="assets/tool-lesson-review-s.webp?v=2 1080w, assets/tool-lesson-review.webp?v=2 1920w" sizes="(max-width:1000px) 92vw, 530px" width="1920" height="1200" alt="A recorded workshop, one piece of feedback for the trainer and a timeline of who speaks when" loading="lazy"></a>
-        <figcaption><h4>Review of recorded lessons</h4><p>One AI agent transcribes a recorded lesson, a second analyses the video and a third writes a report with an assessment of the lesson, which the trainers get as feedback.</p></figcaption>
-      </figure>
-      <figure>
-        <a class="shot" href="assets/tool-content-audit.webp?v=2" aria-label="Open the screen of the tool: Content audits in the LMS"><img src="assets/tool-content-audit.webp?v=2" srcset="assets/tool-content-audit-s.webp?v=2 1080w, assets/tool-content-audit.webp?v=2 1920w" sizes="(max-width:1000px) 92vw, 530px" width="1920" height="1200" alt="A table of twelve courses with the number of problems in each, and a course page with an old logo circled in red" loading="lazy"></a>
-        <figcaption><h4>Content audits in the LMS</h4><p>Scripts check the content of many courses in the LMS in one run, and the same scripts record demos of its interface.</p></figcaption>
-      </figure>
       </div>
     </div>
   </div>
@@ -648,7 +665,7 @@ a.shot:hover{transform:translateY(-4px);box-shadow:0 28px 46px -26px rgba(13,21,
   function show(n){
     i=(n+shots.length)%shots.length;
     img.src=shots[i].href; img.alt=shots[i].querySelector('img').alt;
-    name.textContent=shots[i].parentNode.querySelector('h4').textContent;
+    name.textContent=shots[i].closest('article').querySelector('h3').textContent;
     img.parentNode.scrollTo(0,0);
   }
   shots.forEach(function(a,n){a.addEventListener('click',function(e){
