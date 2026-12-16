@@ -105,10 +105,16 @@ section.band{background:var(--ink-50)}
 .blocks.three{grid-template-columns:repeat(3,1fr);gap:32px 32px}
 .block h4{margin-bottom:10px}
 .lede{max-width:78ch;margin:0 0 28px}
-.two.after{margin-top:44px}
+#gallery{display:grid;gap:64px;margin-top:36px}
+#gallery figure{margin:0}
+#gallery h4{font-size:20px;margin:0 0 8px}
 .gallery{display:grid;grid-template-columns:1fr 1fr;gap:44px 40px}
-.gallery figure{margin:0}
-.gallery h4{font-size:20px;margin:18px 0 8px}
+.gallery figcaption{padding-top:18px}
+.wide{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:36px;align-items:end}
+.wide.flip{grid-template-columns:minmax(0,1fr) minmax(0,1.9fr)}
+.wide.flip .shot{order:2}
+#gallery .wide h4{font-size:clamp(24px,2.2vw,30px);margin-bottom:12px}
+.two.story{margin-top:-20px}
 .shot{display:block;border:3px solid var(--ink-900);border-radius:6px;overflow:hidden;box-shadow:0 18px 40px -26px rgba(13,21,13,.45);transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
 .shot:hover{transform:translateY(-4px);box-shadow:0 28px 46px -26px rgba(13,21,13,.6)}
 .shot img{display:block;width:100%;height:auto}
@@ -162,9 +168,11 @@ section.band{background:var(--ink-50)}
 .plan a[aria-current="true"]{background:var(--sun-400)}
 
 @media (max-width:1000px){
-  .gallery,.wall,.two,.tool,.blocks,.blocks.three,.cards,.cards.pair{grid-template-columns:1fr}
+  .gallery,.wide,.wide.flip,.wall,.two,.tool,.blocks,.blocks.three,.cards,.cards.pair{grid-template-columns:1fr}
   .params,.facts{grid-template-columns:1fr 1fr}
   .wall{align-items:start;gap:16px}
+  .wide{gap:18px}
+  .wide.flip .shot{order:0}
   .tool .placard{border-left:0;border-top:3px solid var(--ink-900)}
   .flow{grid-template-columns:1fr}
   .flow .arrow{transform:rotate(90deg);justify-self:center}
@@ -516,50 +524,53 @@ section.band{background:var(--ink-50)}
 
     <h3 class="sub">Tools I built for teams</h3>
     <p class="lede">The instructional designers in my team spent hours on tasks that repeat in every lesson, so I built these tools for them and taught the team to use them. Together the tools cut the time the team needs to produce content by about 60%.</p>
-    <p class="lede">I made the screens below for this page to show what each tool does, and the courses and lessons on them are examples. Click a screen when you want to read it in full size.</p>
-    <div class="gallery" id="gallery">
-      <figure>
-        <a class="shot" href="assets/tool-slide-deck-generator.webp" aria-label="Open the screen of the tool: Slide deck generator"><img src="assets/tool-slide-deck-generator.webp" srcset="assets/tool-slide-deck-generator-s.webp 1080w, assets/tool-slide-deck-generator.webp 1920w" sizes="(max-width:1000px) 92vw, 530px" width="1920" height="1200" alt="A lesson plan on the left and the slides made from each part of it on the right" loading="lazy"></a>
+    <div id="gallery">
+      <figure class="wide">
+        <a class="shot" href="assets/tool-slide-deck-generator.webp?v=2" aria-label="Open the screen of the tool: Slide deck generator"><img src="assets/tool-slide-deck-generator.webp?v=2" srcset="assets/tool-slide-deck-generator-s.webp?v=2 1080w, assets/tool-slide-deck-generator.webp?v=2 1920w" sizes="(max-width:1000px) 92vw, 700px" width="1920" height="1200" alt="A lesson plan on the left, and one slide from it with the whole deck below on the right" loading="lazy"></a>
         <figcaption><h4>Slide deck generator</h4><p>An instructional designer gives the tool a lesson plan and gets a slide deck in the brand template in minutes, while the same deck used to take several hours. The second version of the tool works in Telegram, where a person sends their notes by text or by voice, approves the slide plan it proposes and gets a draft in Google Slides.</p></figcaption>
       </figure>
+      <div class="two story">
+        <div>
+          <p>I introduced the slide deck generator with a workshop and a step-by-step guide, then the team used it for a week on real lessons, and after that we went through what got in the way. In that review I saw that the instructional designers copied the code of each deck by hand into a Google script editor. I built an interface for them, and now they only sign in to their Google account.</p>
+        </div>
+        <div class="gen">
+          <div>
+            <h4>At first an instructional designer</h4>
+            <div class="box"><span class="n">1</span><span>gave the tool a lesson plan</span></div>
+            <div class="box"><span class="n">2</span><span>copied the code of the deck and pasted it into a Google script editor</span></div>
+            <div class="box"><span class="n">3</span><span>got the deck in the brand template</span></div>
+          </div>
+          <div>
+            <h4>Now an instructional designer</h4>
+            <div class="box"><span class="n">1</span><span>gives the tool a lesson plan</span></div>
+            <div class="box"><span class="n">2</span><span>signs in to their Google account</span></div>
+            <div class="box"><span class="n">3</span><span>gets the deck in the brand template</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="gallery">
       <figure>
-        <a class="shot" href="assets/tool-prompt-library.webp" aria-label="Open the screen of the tool: Prompt library"><img src="assets/tool-prompt-library.webp" srcset="assets/tool-prompt-library-s.webp 1080w, assets/tool-prompt-library.webp 1920w" sizes="(max-width:1000px) 92vw, 530px" width="1920" height="1200" alt="A list of prompts and one open prompt for planning a workshop" loading="lazy"></a>
+        <a class="shot" href="assets/tool-prompt-library.webp?v=2" aria-label="Open the screen of the tool: Prompt library"><img src="assets/tool-prompt-library.webp?v=2" srcset="assets/tool-prompt-library-s.webp?v=2 1080w, assets/tool-prompt-library.webp?v=2 1920w" sizes="(max-width:1000px) 92vw, 530px" width="1920" height="1200" alt="A list of prompts and one open prompt for planning a workshop, with the plan it gives below" loading="lazy"></a>
         <figcaption><h4>Prompt library</h4><p>I wrote a library of prompts for lesson plans, facilitator guides and collaboration boards, and the instructional designers use it every day.</p></figcaption>
       </figure>
       <figure>
-        <a class="shot" href="assets/tool-board-generator.webp" aria-label="Open the screen of the tool: Board generator for Miro and FigJam"><img src="assets/tool-board-generator.webp" srcset="assets/tool-board-generator-s.webp 1080w, assets/tool-board-generator.webp 1920w" sizes="(max-width:1000px) 92vw, 530px" width="1920" height="1200" alt="Settings of a board on the left and a finished board for four groups on the right" loading="lazy"></a>
+        <a class="shot" href="assets/tool-board-generator.webp?v=2" aria-label="Open the screen of the tool: Board generator for Miro and FigJam"><img src="assets/tool-board-generator.webp?v=2" srcset="assets/tool-board-generator-s.webp?v=2 1080w, assets/tool-board-generator.webp?v=2 1920w" sizes="(max-width:1000px) 92vw, 530px" width="1920" height="1200" alt="Settings of a board on the left and a finished board for three groups on the right" loading="lazy"></a>
         <figcaption><h4>Board generator for Miro and FigJam</h4><p>With this generator an instructional designer gets a Miro or FigJam board in the brand style with its elements already arranged.</p></figcaption>
       </figure>
-      <figure>
-        <a class="shot" href="assets/tool-course-publishing.webp" aria-label="Open the screen of the tool: Course publishing in the LMS"><img src="assets/tool-course-publishing.webp" srcset="assets/tool-course-publishing-s.webp 1080w, assets/tool-course-publishing.webp 1920w" sizes="(max-width:1000px) 92vw, 530px" width="1920" height="1200" alt="A chat with the agent and a list of six modules, three of which are already in the LMS" loading="lazy"></a>
+      </div>
+      <figure class="wide flip">
+        <a class="shot" href="assets/tool-course-publishing.webp?v=2" aria-label="Open the screen of the tool: Course publishing in the LMS"><img src="assets/tool-course-publishing.webp?v=2" srcset="assets/tool-course-publishing-s.webp?v=2 1080w, assets/tool-course-publishing.webp?v=2 1920w" sizes="(max-width:1000px) 92vw, 700px" width="1920" height="1200" alt="A request to the agent and six modules of a course, where the agent is adding an exercise to the fourth one" loading="lazy"></a>
         <figcaption><h4>Course publishing in the LMS</h4><p>An instructional designer hands a finished course to an AI agent, which publishes all its modules in the LMS together with the lessons, exercises and quizzes.</p></figcaption>
       </figure>
+      <div class="gallery">
       <figure>
-        <a class="shot" href="assets/tool-lesson-review.webp" aria-label="Open the screen of the tool: Review of recorded lessons"><img src="assets/tool-lesson-review.webp" srcset="assets/tool-lesson-review-s.webp 1080w, assets/tool-lesson-review.webp 1920w" sizes="(max-width:1000px) 92vw, 530px" width="1920" height="1200" alt="A recorded workshop with a timeline and written feedback for the trainer" loading="lazy"></a>
+        <a class="shot" href="assets/tool-lesson-review.webp?v=2" aria-label="Open the screen of the tool: Review of recorded lessons"><img src="assets/tool-lesson-review.webp?v=2" srcset="assets/tool-lesson-review-s.webp?v=2 1080w, assets/tool-lesson-review.webp?v=2 1920w" sizes="(max-width:1000px) 92vw, 530px" width="1920" height="1200" alt="A recorded workshop, one piece of feedback for the trainer and a timeline of who speaks when" loading="lazy"></a>
         <figcaption><h4>Review of recorded lessons</h4><p>One AI agent transcribes a recorded lesson, a second analyses the video and a third writes a report with an assessment of the lesson, which the trainers get as feedback.</p></figcaption>
       </figure>
       <figure>
-        <a class="shot" href="assets/tool-content-audit.webp" aria-label="Open the screen of the tool: Content audits in the LMS"><img src="assets/tool-content-audit.webp" srcset="assets/tool-content-audit-s.webp 1080w, assets/tool-content-audit.webp 1920w" sizes="(max-width:1000px) 92vw, 530px" width="1920" height="1200" alt="A table of twelve courses that shows how many problems of each kind the scripts found" loading="lazy"></a>
+        <a class="shot" href="assets/tool-content-audit.webp?v=2" aria-label="Open the screen of the tool: Content audits in the LMS"><img src="assets/tool-content-audit.webp?v=2" srcset="assets/tool-content-audit-s.webp?v=2 1080w, assets/tool-content-audit.webp?v=2 1920w" sizes="(max-width:1000px) 92vw, 530px" width="1920" height="1200" alt="A table of twelve courses with the number of problems in each, and a course page with an old logo circled in red" loading="lazy"></a>
         <figcaption><h4>Content audits in the LMS</h4><p>Scripts check the content of many courses in the LMS in one run, and the same scripts record demos of its interface.</p></figcaption>
       </figure>
-    </div>
-    <div class="two after">
-      <div>
-        <p>I introduced the slide deck generator with a workshop and a step-by-step guide, then the team used it for a week on real lessons, and after that we went through what got in the way. In that review I saw that the instructional designers copied the code of each deck by hand into a Google script editor. I built an interface for them, and now they only sign in to their Google account.</p>
-      </div>
-      <div class="gen">
-        <div>
-          <h4>At first an instructional designer</h4>
-          <div class="box"><span class="n">1</span><span>gave the tool a lesson plan</span></div>
-          <div class="box"><span class="n">2</span><span>copied the code of the deck and pasted it into a Google script editor</span></div>
-          <div class="box"><span class="n">3</span><span>got the deck in the brand template</span></div>
-        </div>
-        <div>
-          <h4>Now an instructional designer</h4>
-          <div class="box"><span class="n">1</span><span>gives the tool a lesson plan</span></div>
-          <div class="box"><span class="n">2</span><span>signs in to their Google account</span></div>
-          <div class="box"><span class="n">3</span><span>gets the deck in the brand template</span></div>
-        </div>
       </div>
     </div>
   </div>
